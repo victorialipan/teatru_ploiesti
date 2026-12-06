@@ -1,0 +1,30 @@
+{% extends "baza.html" %}
+{% from "_macrouri.html" import stare %}
+
+{% block titlu %}Program — Teatrul „Toma Caragiu”{% endblock %}
+
+{% block continut %}
+<h1>Program</h1>
+
+{% if zile %}
+  {% for ziua, reprezentatii in zile %}
+    <section class="zi">
+      <h2>{{ ziua | data_ro }}</h2>
+      <ul class="lista-program">
+        {% for r in reprezentatii %}
+          <li>
+            <span class="ora-program">{{ r.start_at | ora }}</span>
+            <div>
+              <a href="{{ url_for('spectacol', id_spectacol=r.show_id) }}"><strong>{{ r.title }}</strong></a>
+              {{ stare(r.status) }}
+              <p class="card-detaliu">{{ r.venue or '' }}{% if r.performance_type %} · {{ r.performance_type }}{% endif %}</p>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+{% else %}
+  <p class="gol">Nu există reprezentații viitoare în baza de date.</p>
+{% endif %}
+{% endblock %}

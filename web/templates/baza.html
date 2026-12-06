@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <!-- Fără această linie, telefoanele afișează pagina micșorată ca pe desktop. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titlu %}Teatrul „Toma Caragiu” Ploiești{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='stil.css') }}">
+</head>
+<body>
+  <header class="antet">
+    <div class="continut antet-interior">
+      <a class="sigla" href="{{ url_for('acasa') }}">Teatrul „Toma Caragiu”<span>Ploiești</span></a>
+      <nav class="meniu">
+        <a href="{{ url_for('acasa') }}">Acasă</a>
+        <a href="{{ url_for('spectacole') }}">Spectacole</a>
+        <a href="{{ url_for('program') }}">Program</a>
+      </nav>
+      <form class="cautare" action="{{ url_for('spectacole') }}" method="get">
+        <input type="search" name="q" placeholder="Caută un spectacol…"
+               value="{{ cautare or '' }}" aria-label="Caută după titlu">
+      </form>
+    </div>
+  </header>
+
+  <main class="continut">
+    {% block continut %}{% endblock %}
+  </main>
+
+  <footer class="subsol">
+    <div class="continut">
+      Date colectate automat de pe
+      <a href="http://www.teatruploiesti.ro/">teatruploiesti.ro</a> — proiect universitar Tehnologii Web
+    </div>
+  </footer>
+</body>
+</html>

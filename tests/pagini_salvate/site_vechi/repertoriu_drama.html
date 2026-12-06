@@ -1,0 +1,547 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+	<head>
+		<title>Teatrul Toma Caragiu Ploiesti</title>
+
+		<link rel="stylesheet" type="text/css" href="css/screen.css" />
+		<link rel="stylesheet" type="text/css" href="css/festival.css" />
+
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<script type="text/javascript" src="swfobject/swfobject.js"></script>
+		<script type="text/javascript" src="prototype/prototype-1.6.0.3.js"></script>
+		<script type="text/javascript" src="prototype/src/scriptaculous.js"></script>
+
+		
+		<script type="text/javascript" src="prototypeExtensions/showcase/showcase.js"></script>
+		<link rel="stylesheet" type="text/css" href="prototypeExtensions/myGallery/myGallery.css" />
+		<script type="text/javascript" src="prototypeExtensions/myGallery/myGallery.js"></script>
+		<style>
+			img, a, div {
+				behavior: url('pngfix/iepngfix.htc');
+			}
+		</style>
+		<script>
+
+			function mf(partB, partA){
+				document.write(partA+"@"+partB);
+			}//end function
+
+			Event.observe(window, 'load', function(){
+
+				$$(".submenuTrigger").each(function(el){
+
+
+					el.observe("mouseout", function(e){
+						if (!e.relatedTarget.hasClassName("subel")){
+							$(el.id+"1").setStyle({
+								display: "none"
+							});
+						}
+					});//end observe
+
+
+					el.observe("mouseover", function(e){
+						//display this submenu
+						$(el.id+"1").setStyle({
+							display: "block"
+						});
+
+						$(el.id+"1").observe("mouseout", function(e){
+							if (!e.relatedTarget.hasClassName("subel")){
+								$(el.id+"1").setStyle({
+									display: "none"
+								});
+							}
+						});
+					});//end observe
+				});//end each
+
+			});
+
+		</script>
+
+		<script type="text/javascript" src="javascript/jquery-1.8.3.min.js"></script>
+		<script type="text/javascript">
+		$.noConflict();
+
+		// this is a small helper extension i stole from
+		// http://www.texotela.co.uk/code/jquery/reverse/
+		// it merely reverses the order of a jQuery set.
+
+		(function($) {
+
+			
+
+		})(jQuery);
+		// Code that uses other library's $ can follow here.
+		</script>
+
+		<link href="javascript/jglance/jglance.css" rel="stylesheet" type="text/css">
+		<script type="text/javascript" src="javascript/jglance/jglance.js"></script>
+
+		<script type="text/javascript" src="javascript/collagePlus/jquery.collagePlus.js"></script>
+
+		<!-- styles -->
+		<link rel="stylesheet" href="javascript/jSquares-master/css/jsquares.css" type="text/css" media="all" />
+	
+		<!-- js -->
+	    <script src="javascript/jSquares-master/js/jquery.hoverintent.min.js" type="text/javascript"></script>
+		<script src="javascript/jSquares-master/js/jquery.jsquares.js" type="text/javascript"></script>
+		<script type="text/javascript">
+			jQuery(document).ready(function(){
+				jQuery('#js-container').jsquares();
+			});
+		</script>
+
+		<!-- style for jglance gallery -->
+		<style>
+		.hovered {
+			font-size: 11px;
+		    margin: 0 10px;
+		    padding: 5px;
+		    color: #000;
+		    background-color: #c1c1c1;
+		    background-color: rgba(231,234,234,0.9);
+		    -moz-white-space: nowrap;
+		    -webkit-white-space: nowrap;
+		    -o-white-space: nowrap;
+		    -ms-white-space: nowrap;
+		    white-space: nowrap;
+		    overflow: hidden;
+		    -moz-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -webkit-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -o-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -ms-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -moz-user-select: none;
+		    -moz-user-select: none;
+		    -o-user-select: none;
+		    -ms-user-select: none;
+		    user-select: none;
+		    cursor: default;
+		}
+
+
+		.lightbox-caption {
+		    background-color: #fff;
+		    border: 1px solid #C1C1C1;
+		    -moz-border-radius: 3px;
+		    -webkit-border-radius: 3px;
+		    -ms-border-radius: 3px;
+		    -o-border-radius: 3px;
+		    border-radius: 3px;
+		    color: #333;
+		    margin-top: 5px;
+		    padding: 10px;
+		}
+
+		.ww_magazine_item{
+			position: relative;
+		}
+
+		.ww_magazine_item .hover2{
+			position: absolute;
+			bottom: 5px;
+			left: 0px;
+
+			font-size: 11px;
+		    margin: 0 3px;
+		    padding: 5px;
+		    color: #000;
+		    background-color: #c1c1c1;
+		    background-color: rgba(231,234,234,0.7);
+		    overflow: hidden;
+		    -moz-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -webkit-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -o-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -ms-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -moz-user-select: none;
+		    -moz-user-select: none;
+		    -o-user-select: none;
+		    -ms-user-select: none;
+		    user-select: none;
+		    cursor: default;
+		}
+
+		</style>
+
+	</head>
+	<body>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%" height="100%">
+			<tr>
+				<td id="leftColumn">&nbsp;</td>
+				<td id="centerColumn" align="right" valign="top">
+					<div id="content">
+						<div id="header">
+							<div id="headerLogo" style="text-align: left"><a href="/nou/index.php"><img src="images/logo_new.png" style="height: 120px;"></a></div>
+							<div id="headerMenu">
+								<ul class="primaryMenu">
+									<li style="width: 80px;"><div class="rBLeft grey"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=festival&event=1">Festival TC</a></div></div></div></li>
+									<!--<li><div class="rBLeft grey"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=festival&event=3">Festival Jazz</a></div></div></div></li>-->
+<!--									<li><div class="rBLeft grey"><div class="rBRight"><div class="rBCenter"><a href="--><!--?page=cariere">Cariere</a></div></div></div></li>-->
+                                    <li style="width: 120px;">
+                                        <div id="s4" class="rBLeft grey submenuTrigger"><div class="rBRight"><div class="rBCenter"><a style="font-size: 14px; white-space: nowrap;" href="/nou/index.php?page=anunturi">Resurse umane</a></div></div></div>
+                                        <ul id="s41" class="submenu subel" style="width: 120px;">
+                                            <li class="subel"><a class="subel" href="/nou/index.php?page=anunturi">Anunturi</a></li>
+                                            <li class="subel"><a class="subel" href="/nou/index.php?page=transparenta">Transparenta</a></li>
+                                        </ul>
+                                    </li>
+									<!--
+									<li>
+										<div id="s4" class="rBLeft grey submenuTrigger"><div class="rBRight"><div class="rBCenter"><a href="#" onclick="return false;" style="text-decoration: none;">Evenimente</a></div></div></div>
+										<ul id="s41" class="submenu subel">
+																							<li class="subel"><a class="subel" href="/nou/index.php?page=festival&event=1" title="Festivaluri">Festivaluri</a></li>
+																							<li class="subel"><a class="subel" href="/nou/index.php?page=festival&event=4" title="Festivalul International de Jazz Ploiesti Hot Jazz Summit 2013">Festivalul Inter...</a></li>
+																							<li class="subel"><a class="subel" href="/nou/index.php?page=festival&event=7" title="FESTIVALULUI DE “JAZZ MANOUCHE” PLOIESTI - BUCHAREST">FESTIVALULUI DE...</a></li>
+																					</ul>
+									</li>
+									-->
+									<li>
+										<div id="s3" class="rBLeft grey submenuTrigger"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=sectie_spectacole&sectie=papusi">Animatie</a></div></div></div>
+										<ul id="s31" class="submenu subel">
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_spectacole&sectie=papusi">Spectacole</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_artisti&sectie=papusi">Artisti</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=page&id=3">Prezentare</a></li>
+										</ul>
+									</li>
+									<li>
+										<div id="s2" class="rBLeft grey submenuTrigger"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=sectie_spectacole&sectie=revista">Revista</a></div></div></div>
+										<ul id="s21" class="submenu subel">
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_spectacole&sectie=revista">Spectacole</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_artisti&sectie=revista">Artisti</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=page&id=2">Prezentare</a></li>
+										</ul>
+									</li>
+									<li>
+										<div id="s1" class="rBLeft grey submenuTrigger"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=sectie_spectacole&sectie=drama">Drama</a></div></div></div>
+										<ul id="s11" class="submenu subel">
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_spectacole&sectie=drama">Spectacole</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_artisti&sectie=drama">Artisti</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=page&id=1">Prezentare</a></li>
+										</ul>
+									</li>
+									<li><div class="rBLeft grey"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=4">Prezentare</a></div></div></div></li>
+								</ul>
+								<div id="headerMenu" style="margin-top: 10px;">
+								</ul>
+								<div class="clear"></div>
+								<ul class="secundaryMenu">
+									<li><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=parteneri">Prietenii teatrului</a></div></div></div></li>
+									<li style="width: 75px"><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=5">Contact</a></div></div></div></li>
+									<!-- <li><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=program_spectacole&week=current">Program spectacole</a></div></div></div></li> -->
+									<li><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=program_spectacole_full">Program spectacole</a></div></div></div></li>
+									<li><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Agentie de bilete</a></div></div></div></li>
+									<!-- <li style="width: 100px;"><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=11">Regulament</a></div></div></div></li> -->
+
+								</ul>
+								<div class="clear"></div>
+							</div>
+						</div><script src="javascript/jQuery.hoverForMore.js"></script>
+<h1 style="text-align: left; font-size: 28px; margin-top: 60px; font-weight: 100; border-bottom: 1px solid #444751; padding-bottom: 5px;">Spectacole Sectia Drama</h1>
+<!--
+<div class="lineContainer" style="margin-top: 40px">
+	<div class="lineContainerTitle star"><div>Spectacole Sectia Drama</div></div>
+	<div class="downArrow"></div>
+</div>
+-->
+
+<style>
+	.overflowing {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.spectacol{
+		width: 196px;
+		height: 340px;
+		display: block;
+		float: left; 
+		margin-left: 15px;
+		margin-top: 30px;
+		text-decoration: none !important;
+	}
+
+	.spectacol .afis{
+		width: 196px;
+		height: 261px;
+		margin-bottom: 10px;
+	}
+
+	.spectacol_info_line{
+		text-align: left;
+		width: 196px;
+		font-size: 14px;
+		margin-top: 5px;
+	}
+
+</style>
+<div style="padding-top: 20px;">
+			<a class="spectacol" href="/nou/index.php?page=spectacol&id=496">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1626857031_Afis_final_A_12-a_noapte.jpg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>A 12-a noapte</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="overflowing">dupa William Shakespeare</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Cristi Juncu</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=676">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1701261995_Afis_Acasa_la_tata.jpeg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Acasa la tata</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de Mimi Branescu</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Mimi Branescu</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=264">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1623307904_Afis_Avarul_cu_dubla_distributie.jpg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Avarul</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="overflowing">adaptare de Cristi Juncu dupa J.-B. P. Moliere</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Cristi Juncu</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=399">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1695799254_Afis_Cuscrii_din_Tirana_2023.jpeg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Cuscrii din Tirana</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="overflowing">de Michalis Reppas si Thanasis Papathanasiou</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Dragos Campan</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=620">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1682073888_Affiche_spectacole_Le_Fils.v2.jpg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Fiul</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de Florian Zeller</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Cristi Juncu</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=550">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1792658264_Afis_nou_Funny_Money.jpeg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Funny Money</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de Ray Cooney</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Ioan Coman</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=758">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1761724943_Afis_Gaitele.jpeg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Gaitele</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de Alexandru Kiritescu</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Cristi Juncu</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=503">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1618222473_Afis_nou_Galcevile_din_Chioggia.jpg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Galcevile din Chioggia</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="overflowing">adaptare de Vlad Trifas dupa Carlo Goldoni</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Vlad Trifas</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=712">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1739884299_Afis_Ivanov.jpeg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Ivanov</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="overflowing">adaptare de David Hare dupa A. P. Cehov</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Vlad Cristache</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=643">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1697013549_Afis_lapte_final.jpg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Lapte</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de Ross Dunsmore</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Horia Suru</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=764">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1767945725_Afis_final_Moara_cu_noroc.jpeg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Moara cu noroc</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="overflowing">dramatizare de Marius Gilea dupa Ioan Slavici</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Florin Lita</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=679">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1710849600_Afis_O_idee_geniala.jpg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>O idee geniala</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de Sebastien Castro</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Paul Chiributa</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=787">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1773826078_Afis_O_livrare.jpeg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>O livrare</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de Radu Iacoban</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Radu Iacoban</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=535">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1647425753_Afis_final_O_noapte_furtunoasa.jpg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>O noapte furtunoasa</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de I.L. Caragiale</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Sanziana Stoican</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=790">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1776686292_Afis_Omul_care_visa_cu_o_singura_distributie.jpeg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class="overflowing"><strong>Omul care visa cu ochii deschisi</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de Andrei Radu</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Andrei Radu</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=426">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1544436163_piatra-din-casa-fara-sh-web.jpg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Piatra din casa</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de Vasile Alecsandri</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Alexandru Dabija</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=834">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1789470209_afis.jpg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Reuniune</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de Mark O’Rowe</div></div>
+				<div class="spectacol_info_line"><div class="overflowing">Regia traducerea si ilustratia muzicala: Cristi Juncu</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=733">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1742824689_Afis_Sub_apa.jpeg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Sub apa</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de Ionut Visan</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Andi Vasluianu</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=351">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1518010953_afis-TNA-print.jpg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>The Night Alive</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de Conor McPherson</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Cristi Juncu</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=522">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1613992952_afis-ti-amo-web.jpg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Ti amo, Maria!</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de Giuseppe Manfridi</div></div>
+				<div class="spectacol_info_line"><div class="overflowing">Regia Eusebiu Mihail Tudoroiu</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=552">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1650016590_TOXIC-web.jpg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Toxic</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de Bruce Kane</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Florin Piersic jr.</div></div>
+			</a>
+		
+			
+						<a class="spectacol" href="/nou/index.php?page=spectacol&id=432">
+								<div class="afis" style="background-image: url('/nou/index.php?page=image&v=2&file=1554457033_afis-vrajitoarele-FINAL-web.jpg&w=196&r=yes')">&nbsp;</div>
+								
+				<div style="clear: both;"></div>
+				<div class="spectacol_info_line" style="font-size: 18px; font-weight: 900; color: #000"><div class=""><strong>Vrajitoarele din Salem</strong></div></div>
+				<div class="spectacol_info_line italic"><div class="">de Arthur Miller</div></div>
+				<div class="spectacol_info_line"><div class="">Regia Vlad Cristache</div></div>
+			</a>
+		
+			
+				<div style="clear: both;">&nbsp;</div>
+</div>
+
+<script>
+	(function($) {
+
+		
+		$(".overflowing").hoverForMore({
+			speed: 60.0,		// Measured in pixels-per-second
+			loop: true,		// Scroll to the end and stop, or loop continuously?
+			gap: 20,		// When looping, insert this many pixels of blank space
+			target: false,		// Hover on this CSS selector instead of the text line itself
+			removeTitle: true,	// By default, remove the title attribute, as a tooltip is redundant
+			snapback: true,		// Animate when de-activating, as opposed to instantly reverting
+			addStyles: true,	// Auto-add CSS; leave this on unless you need to override default styles
+			alwaysOn: false,	// If you're insane, you can turn this into a <marquee> tag. (Please don't.)
+
+			// In case you want to alter the events which activate and de-activate the effect:
+			startEvent: "mouseenter",
+			stopEvent: "mouseleave"
+		});
+
+	})(jQuery);
+</script>
+
+
+						<div id="footer">
+							<div>www.teatruploiesti.ro</div>
+						</div>
+						
+					</div>
+				</td>
+				<td id="rightColumn">&nbsp;</td>
+			</tr>
+		</table>
+
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+var pageTracker = _gat._getTracker("UA-3919701-1");
+pageTracker._initData();
+pageTracker._trackPageview();
+</script>
+	</body>
+</html>

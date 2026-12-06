@@ -1,0 +1,13 @@
+{# Bucăți de HTML folosite în mai multe pagini. #}
+
+{% macro afis(cale, titlu, clasa="afis") %}
+  {% if cale %}
+    <img class="{{ clasa }}" src="{{ url_for('static', filename=cale) }}" alt="Afișul spectacolului {{ titlu }}" loading="lazy">
+  {% else %}
+    <div class="{{ clasa }} afis-lipsa" aria-hidden="true">Fără afiș</div>
+  {% endif %}
+{% endmacro %}
+
+{% macro stare(valoare) %}
+  {% if valoare %}<span class="eticheta-stare">{{ valoare }}</span>{% endif %}
+{% endmacro %}

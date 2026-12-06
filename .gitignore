@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+web/static/afise/*
+!web/static/afise/.gitkeep
+venv/
+.venv-1/

@@ -1,0 +1,18 @@
+# Pornește un server MySQL 8 pentru proiect: docker compose up -d
+# La prima pornire, MySQL rulează automat schema.sql și creează tabelele.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: theater_crawler
+      MYSQL_USER: teatru
+      MYSQL_PASSWORD: teatru
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - date_mysql:/var/lib/mysql
+
+volumes:
+  date_mysql:

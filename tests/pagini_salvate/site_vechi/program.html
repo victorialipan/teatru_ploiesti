@@ -1,0 +1,1051 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+	<head>
+		<title>Teatrul Toma Caragiu Ploiesti</title>
+
+		<link rel="stylesheet" type="text/css" href="css/screen.css" />
+		<link rel="stylesheet" type="text/css" href="css/festival.css" />
+
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<script type="text/javascript" src="swfobject/swfobject.js"></script>
+		<script type="text/javascript" src="prototype/prototype-1.6.0.3.js"></script>
+		<script type="text/javascript" src="prototype/src/scriptaculous.js"></script>
+
+		
+		<script type="text/javascript" src="prototypeExtensions/showcase/showcase.js"></script>
+		<link rel="stylesheet" type="text/css" href="prototypeExtensions/myGallery/myGallery.css" />
+		<script type="text/javascript" src="prototypeExtensions/myGallery/myGallery.js"></script>
+		<style>
+			img, a, div {
+				behavior: url('pngfix/iepngfix.htc');
+			}
+		</style>
+		<script>
+
+			function mf(partB, partA){
+				document.write(partA+"@"+partB);
+			}//end function
+
+			Event.observe(window, 'load', function(){
+
+				$$(".submenuTrigger").each(function(el){
+
+
+					el.observe("mouseout", function(e){
+						if (!e.relatedTarget.hasClassName("subel")){
+							$(el.id+"1").setStyle({
+								display: "none"
+							});
+						}
+					});//end observe
+
+
+					el.observe("mouseover", function(e){
+						//display this submenu
+						$(el.id+"1").setStyle({
+							display: "block"
+						});
+
+						$(el.id+"1").observe("mouseout", function(e){
+							if (!e.relatedTarget.hasClassName("subel")){
+								$(el.id+"1").setStyle({
+									display: "none"
+								});
+							}
+						});
+					});//end observe
+				});//end each
+
+			});
+
+		</script>
+
+		<script type="text/javascript" src="javascript/jquery-1.8.3.min.js"></script>
+		<script type="text/javascript">
+		$.noConflict();
+
+		// this is a small helper extension i stole from
+		// http://www.texotela.co.uk/code/jquery/reverse/
+		// it merely reverses the order of a jQuery set.
+
+		(function($) {
+
+			
+
+		})(jQuery);
+		// Code that uses other library's $ can follow here.
+		</script>
+
+		<link href="javascript/jglance/jglance.css" rel="stylesheet" type="text/css">
+		<script type="text/javascript" src="javascript/jglance/jglance.js"></script>
+
+		<script type="text/javascript" src="javascript/collagePlus/jquery.collagePlus.js"></script>
+
+		<!-- styles -->
+		<link rel="stylesheet" href="javascript/jSquares-master/css/jsquares.css" type="text/css" media="all" />
+	
+		<!-- js -->
+	    <script src="javascript/jSquares-master/js/jquery.hoverintent.min.js" type="text/javascript"></script>
+		<script src="javascript/jSquares-master/js/jquery.jsquares.js" type="text/javascript"></script>
+		<script type="text/javascript">
+			jQuery(document).ready(function(){
+				jQuery('#js-container').jsquares();
+			});
+		</script>
+
+		<!-- style for jglance gallery -->
+		<style>
+		.hovered {
+			font-size: 11px;
+		    margin: 0 10px;
+		    padding: 5px;
+		    color: #000;
+		    background-color: #c1c1c1;
+		    background-color: rgba(231,234,234,0.9);
+		    -moz-white-space: nowrap;
+		    -webkit-white-space: nowrap;
+		    -o-white-space: nowrap;
+		    -ms-white-space: nowrap;
+		    white-space: nowrap;
+		    overflow: hidden;
+		    -moz-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -webkit-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -o-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -ms-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -moz-user-select: none;
+		    -moz-user-select: none;
+		    -o-user-select: none;
+		    -ms-user-select: none;
+		    user-select: none;
+		    cursor: default;
+		}
+
+
+		.lightbox-caption {
+		    background-color: #fff;
+		    border: 1px solid #C1C1C1;
+		    -moz-border-radius: 3px;
+		    -webkit-border-radius: 3px;
+		    -ms-border-radius: 3px;
+		    -o-border-radius: 3px;
+		    border-radius: 3px;
+		    color: #333;
+		    margin-top: 5px;
+		    padding: 10px;
+		}
+
+		.ww_magazine_item{
+			position: relative;
+		}
+
+		.ww_magazine_item .hover2{
+			position: absolute;
+			bottom: 5px;
+			left: 0px;
+
+			font-size: 11px;
+		    margin: 0 3px;
+		    padding: 5px;
+		    color: #000;
+		    background-color: #c1c1c1;
+		    background-color: rgba(231,234,234,0.7);
+		    overflow: hidden;
+		    -moz-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -webkit-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -o-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -ms-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -moz-user-select: none;
+		    -moz-user-select: none;
+		    -o-user-select: none;
+		    -ms-user-select: none;
+		    user-select: none;
+		    cursor: default;
+		}
+
+		</style>
+
+	</head>
+	<body>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%" height="100%">
+			<tr>
+				<td id="leftColumn">&nbsp;</td>
+				<td id="centerColumn" align="right" valign="top">
+					<div id="content">
+						<div id="header">
+							<div id="headerLogo" style="text-align: left"><a href="/nou/index.php"><img src="images/logo_new.png" style="height: 120px;"></a></div>
+							<div id="headerMenu">
+								<ul class="primaryMenu">
+									<li style="width: 80px;"><div class="rBLeft grey"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=festival&event=1">Festival TC</a></div></div></div></li>
+									<!--<li><div class="rBLeft grey"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=festival&event=3">Festival Jazz</a></div></div></div></li>-->
+<!--									<li><div class="rBLeft grey"><div class="rBRight"><div class="rBCenter"><a href="--><!--?page=cariere">Cariere</a></div></div></div></li>-->
+                                    <li style="width: 120px;">
+                                        <div id="s4" class="rBLeft grey submenuTrigger"><div class="rBRight"><div class="rBCenter"><a style="font-size: 14px; white-space: nowrap;" href="/nou/index.php?page=anunturi">Resurse umane</a></div></div></div>
+                                        <ul id="s41" class="submenu subel" style="width: 120px;">
+                                            <li class="subel"><a class="subel" href="/nou/index.php?page=anunturi">Anunturi</a></li>
+                                            <li class="subel"><a class="subel" href="/nou/index.php?page=transparenta">Transparenta</a></li>
+                                        </ul>
+                                    </li>
+									<!--
+									<li>
+										<div id="s4" class="rBLeft grey submenuTrigger"><div class="rBRight"><div class="rBCenter"><a href="#" onclick="return false;" style="text-decoration: none;">Evenimente</a></div></div></div>
+										<ul id="s41" class="submenu subel">
+																							<li class="subel"><a class="subel" href="/nou/index.php?page=festival&event=1" title="Festivaluri">Festivaluri</a></li>
+																							<li class="subel"><a class="subel" href="/nou/index.php?page=festival&event=4" title="Festivalul International de Jazz Ploiesti Hot Jazz Summit 2013">Festivalul Inter...</a></li>
+																							<li class="subel"><a class="subel" href="/nou/index.php?page=festival&event=7" title="FESTIVALULUI DE “JAZZ MANOUCHE” PLOIESTI - BUCHAREST">FESTIVALULUI DE...</a></li>
+																					</ul>
+									</li>
+									-->
+									<li>
+										<div id="s3" class="rBLeft grey submenuTrigger"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=sectie_spectacole&sectie=papusi">Animatie</a></div></div></div>
+										<ul id="s31" class="submenu subel">
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_spectacole&sectie=papusi">Spectacole</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_artisti&sectie=papusi">Artisti</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=page&id=3">Prezentare</a></li>
+										</ul>
+									</li>
+									<li>
+										<div id="s2" class="rBLeft grey submenuTrigger"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=sectie_spectacole&sectie=revista">Revista</a></div></div></div>
+										<ul id="s21" class="submenu subel">
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_spectacole&sectie=revista">Spectacole</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_artisti&sectie=revista">Artisti</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=page&id=2">Prezentare</a></li>
+										</ul>
+									</li>
+									<li>
+										<div id="s1" class="rBLeft grey submenuTrigger"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=sectie_spectacole&sectie=drama">Drama</a></div></div></div>
+										<ul id="s11" class="submenu subel">
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_spectacole&sectie=drama">Spectacole</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_artisti&sectie=drama">Artisti</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=page&id=1">Prezentare</a></li>
+										</ul>
+									</li>
+									<li><div class="rBLeft grey"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=4">Prezentare</a></div></div></div></li>
+								</ul>
+								<div id="headerMenu" style="margin-top: 10px;">
+								</ul>
+								<div class="clear"></div>
+								<ul class="secundaryMenu">
+									<li><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=parteneri">Prietenii teatrului</a></div></div></div></li>
+									<li style="width: 75px"><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=5">Contact</a></div></div></div></li>
+									<!-- <li><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=program_spectacole&week=current">Program spectacole</a></div></div></div></li> -->
+									<li><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=program_spectacole_full">Program spectacole</a></div></div></div></li>
+									<li><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Agentie de bilete</a></div></div></div></li>
+									<!-- <li style="width: 100px;"><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=11">Regulament</a></div></div></div></li> -->
+
+								</ul>
+								<div class="clear"></div>
+							</div>
+						</div><style>
+	.borderTop{
+		border-top: 1px solid #444751;
+		margin-top: 20px;
+	}
+</style>
+
+<div style="margin-top: 40px">
+	<a href="#section_drama">Sectia Drama</a> / <a href="#section_revista">Sectia Revista</a> / <a href="#section_animatie">Sectia Animatie</a> / <a href="#section_evenimente">Evenimente</a>
+	<div class="clear"></div>
+</div>
+
+
+		<div class="lineContainer" style="margin-top: 20px">
+							<div class="lineContainerTitle star"><div><a id="section_drama"></a>Sectia Drama</div></div>
+							
+			<!--<div class="downArrow"></div>-->
+		</div>
+
+		<div>
+							<div class="programItem ">
+						<h2 style="font-size: 16px;">Duminica, 8 Noiembrie, ora 18:30 - <span>sala Teatrului „Toma Caragiu”</span></h2>
+						<h1 style="color: #1B5F3C;">Reuniune</h1>
+						<p>de Mark O’Rowe</p>
+						<!---->
+												<p>regia: traducerea si ilustratia muzicala: <a href='/nou/index.php?page=artist&id=20'>Cristi Juncu</a></p>
+												<!--<p>scenografia: Carmencita Brojboiu</p>-->
+						<!---->
+						<!---->
+						<!-- <p>lighting design: Ionut Aldea<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=22'>Oxana Moravec</a> (Elaine), <a href='/nou/index.php?page=artist&id=28'>Ada Simionica</a> (Gina), <a href='/nou/index.php?page=artist&id=23'>Florentina Nastase</a> (Janice), <a href='/nou/index.php?page=artist&id=81'>Theodora Sandu</a> (Marilyn), <a href='/nou/index.php?page=artist&id=96'>Visarion Udatu</a> (Maurice), <a href='/nou/index.php?page=artist&id=76'>Andrei Radu</a> (Stuart), <a href='/nou/index.php?page=artist&id=84'>Dragos Maxim</a> (Ciaran), <a href='/nou/index.php?page=artist&id=92'>Pamela Iobaji</a> (Holly), <a href='/nou/index.php?page=artist&id=13'>Ioan Coman</a> (Felix), <a href='/nou/index.php?page=artist&id=69'>Ionut Visan</a> (Aonghus)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=834">Detalii Spectacol</a></div></div></div></div>
+
+												<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=rezervare&id=5300">Rezerva</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Bilete</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=reservation_proxy&id=5300">Rezerva</a></div></div></div></div>-->
+						<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="https://www.entertix.ro/events/41707/reuniune-8-november-2026-teatrul-toma-caragiu-ploiesti.html" target="_blank">Cumpara online</a></div></div></div></div>
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Joi, 12 Noiembrie, ora 18:00 - <span>sala Teatrului „Toma Caragiu”</span></h2>
+						<h1 style="color: #1B5F3C;">Moara cu noroc</h1>
+						<p>dramatizare de Marius Gilea dupa Ioan Slavici</p>
+						<!---->
+												<p>regia: Florin Lita</p>
+												<!--<p>scenografia: Florin Lita</p>-->
+						<!---->
+						<!---->
+						<!-- <p>asistent regie: Corin Popescu<br />
+sound design: Adrian Piciorea<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=6'>Karl Baker</a> (Ghita), <a href='/nou/index.php?page=artist&id=27'>Mihaela Popa</a> (Ana), <a href='/nou/index.php?page=artist&id=13'>Ioan Coman</a> (Lica), <a href='/nou/index.php?page=artist&id=31'>Alin Teglas</a> (Pintea), <a href='/nou/index.php?page=artist&id=5'>Adrian Ancuta</a> (Comisarul), <a href='/nou/index.php?page=artist&id=25'>Otilia Patrascu</a> (Soacra), <a href='/nou/index.php?page=artist&id=28'>Ada Simionica</a> (Marti, Uta, Drumeata)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=764">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Vineri, 13 Noiembrie, ora 19:00 - <span>sala „Liviu Ciulei” a Teatrului Bulandra Bucuresti</span></h2>
+						<h1 style="color: #1B5F3C;">Reuniune</h1>
+						<p>de Mark O’Rowe</p>
+						<!---->
+												<p>regia: traducerea si ilustratia muzicala: <a href='/nou/index.php?page=artist&id=20'>Cristi Juncu</a></p>
+												<!--<p>scenografia: Carmencita Brojboiu</p>-->
+						<!---->
+						<!---->
+						<!-- <p>lighting design: Ionut Aldea<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=22'>Oxana Moravec</a> (Elaine), <a href='/nou/index.php?page=artist&id=28'>Ada Simionica</a> (Gina), <a href='/nou/index.php?page=artist&id=23'>Florentina Nastase</a> (Janice), <a href='/nou/index.php?page=artist&id=81'>Theodora Sandu</a> (Marilyn), <a href='/nou/index.php?page=artist&id=96'>Visarion Udatu</a> (Maurice), <a href='/nou/index.php?page=artist&id=76'>Andrei Radu</a> (Stuart), <a href='/nou/index.php?page=artist&id=84'>Dragos Maxim</a> (Ciaran), <a href='/nou/index.php?page=artist&id=92'>Pamela Iobaji</a> (Holly), <a href='/nou/index.php?page=artist&id=13'>Ioan Coman</a> (Felix), <a href='/nou/index.php?page=artist&id=69'>Ionut Visan</a> (Aonghus)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=834">Detalii Spectacol</a></div></div></div></div>
+
+												<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=rezervare&id=5317">Rezerva</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Bilete</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=reservation_proxy&id=5317">Rezerva</a></div></div></div></div>-->
+						<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="https://www.entertix.ro/events/42425/reuniune-13-november-2026-teatrul-bulandra-sala-liviu-ciulei-bucuresti.html" target="_blank">Cumpara online</a></div></div></div></div>
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Vineri, 20 Noiembrie, ora 18:30 - <span>sala Teatrului „Toma Caragiu”</span></h2>
+						<h1 style="color: #1B5F3C;">O livrare</h1>
+						<p>de Radu Iacoban</p>
+						<!---->
+												<p>regia: Radu Iacoban</p>
+												<!--<p>scenografia: Tudor Prodan</p>-->
+						<!--<p>muzica: Aida Sosic</p>-->
+						<!---->
+						<!-- <p>proiectia video: Tudor Prodan<br />
+lighting design: Lucian Moga<br />
+asistent lighting design: Octavian Gheorghe<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=13'>Ioan Coman</a> (Mihai), <a href='/nou/index.php?page=artist&id=22'>Oxana Moravec</a> (Lavinia), <a href='/nou/index.php?page=artist&id=84'>Dragos Maxim</a> (Dan), <a href='/nou/index.php?page=artist&id=28'>Ada Simionica</a> (Mona), <a href='/nou/index.php?page=artist&id=76'>Andrei Radu</a> (Alin), <a href='/nou/index.php?page=artist&id=88'>Stefan Iancu</a> (Mihai tanar), <a href='/nou/index.php?page=artist&id=81'>Theodora Sandu</a> (Mona tanara)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=787">Detalii Spectacol</a></div></div></div></div>
+
+												<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=rezervare&id=5312">Rezerva</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Bilete</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=reservation_proxy&id=5312">Rezerva</a></div></div></div></div>-->
+						<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="https://www.entertix.ro/events/42257/o-livrare-20-november-2026-teatrul-toma-caragiu-ploiesti.html" target="_blank">Cumpara online</a></div></div></div></div>
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Sambata, 21 Noiembrie, ora 18:30 - <span>sala Teatrului „Toma Caragiu”</span></h2>
+						<h1 style="color: #1B5F3C;">Acasa la tata</h1>
+						<p>de Mimi Branescu</p>
+						<!---->
+												<p>regia: Mimi Branescu</p>
+												<!--<p>scenografia: Adela Parvu</p>-->
+						<!--<p>muzica: Corina Sirghi & Andrei Petrache</p>-->
+						<!---->
+						<!-- <p>lighting design: Serban Ionescu<br />
+asistent regie: Vlad Moszojanu<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=76'>Andrei Radu</a> (Robert), <a href='/nou/index.php?page=artist&id=69'>Ionut Visan</a> (Petrica), <a href='/nou/index.php?page=artist&id=23'>Florentina Nastase</a> (Paula), <a href='/nou/index.php?page=artist&id=13'>Ioan Coman</a> (Tatal lui Robert), <a href='/nou/index.php?page=artist&id=22'>Oxana Moravec</a> (Iuliana), <a href='/nou/index.php?page=artist&id=83'>Ana Cretu</a>/<a href='/nou/index.php?page=artist&id=74'>Ioana Farcas</a> (Mia), <a href='/nou/index.php?page=artist&id=8'>Dragos Campan</a> (Profesorul Plesnea)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=676">Detalii Spectacol</a></div></div></div></div>
+
+												<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=rezervare&id=5313">Rezerva</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Bilete</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=reservation_proxy&id=5313">Rezerva</a></div></div></div></div>-->
+						<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="https://www.entertix.ro/events/42256/acasa-la-tata-21-november-2026-teatrul-toma-caragiu-ploiesti.html" target="_blank">Cumpara online</a></div></div></div></div>
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Duminica, 22 Noiembrie, ora 18:30 - <span>sala Teatrului „Toma Caragiu”</span></h2>
+						<h1 style="color: #1B5F3C;">Omul care visa cu ochii deschisi</h1>
+						<p>de Andrei Radu</p>
+						<!---->
+												<p>regia: <a href='/nou/index.php?page=artist&id=76'>Andrei Radu</a></p>
+												<!--<p>scenografia: <a href='/nou/index.php?page=artist&id=69'>Ionut Visan</a></p>-->
+						<!--<p>muzica: <a href='/nou/index.php?page=artist&id=31'>Alin Teglas</a></p>-->
+						<!---->
+						<!-- <p>lighting design: Ionut Aldea<br />
+video design: Ionut Manea<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=84'>Dragos Maxim</a> (Eduard), <a href='/nou/index.php?page=artist&id=81'>Theodora Sandu</a> (Eliza), <a href='/nou/index.php?page=artist&id=94'>Vlad Nicolici</a> (Emilian)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=790">Detalii Spectacol</a></div></div></div></div>
+
+												<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=rezervare&id=5314">Rezerva</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Bilete</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=reservation_proxy&id=5314">Rezerva</a></div></div></div></div>-->
+						<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="https://www.entertix.ro/events/42258/omul-care-visa-cu-ochii-deschisi-22-november-2026-teatrul-toma-caragiu-ploiesti.html" target="_blank">Cumpara online</a></div></div></div></div>
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Miercuri, 25 Noiembrie, ora 18:00 - <span>foaier Teatrul „Toma Caragiu”</span></h2>
+						<h1 style="color: #1B5F3C;">Moara cu noroc</h1>
+						<p>dramatizare de Marius Gilea dupa Ioan Slavici</p>
+						<!---->
+												<p>regia: Florin Lita</p>
+												<!--<p>scenografia: Florin Lita</p>-->
+						<!---->
+						<!---->
+						<!-- <p>asistent regie: Corin Popescu<br />
+sound design: Adrian Piciorea<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=6'>Karl Baker</a> (Ghita), <a href='/nou/index.php?page=artist&id=27'>Mihaela Popa</a> (Ana), <a href='/nou/index.php?page=artist&id=13'>Ioan Coman</a> (Lica), <a href='/nou/index.php?page=artist&id=31'>Alin Teglas</a> (Pintea), <a href='/nou/index.php?page=artist&id=5'>Adrian Ancuta</a> (Comisarul), <a href='/nou/index.php?page=artist&id=25'>Otilia Patrascu</a> (Soacra), <a href='/nou/index.php?page=artist&id=28'>Ada Simionica</a> (Marti, Uta, Drumeata)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=764">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Joi, 26 Noiembrie, ora 17:00 - <span>foaier Teatrul „Toma Caragiu”</span></h2>
+						<h1 style="color: #1B5F3C;">Moara cu noroc</h1>
+						<p>dramatizare de Marius Gilea dupa Ioan Slavici</p>
+						<!---->
+												<p>regia: Florin Lita</p>
+												<!--<p>scenografia: Florin Lita</p>-->
+						<!---->
+						<!---->
+						<!-- <p>asistent regie: Corin Popescu<br />
+sound design: Adrian Piciorea<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=6'>Karl Baker</a> (Ghita), <a href='/nou/index.php?page=artist&id=27'>Mihaela Popa</a> (Ana), <a href='/nou/index.php?page=artist&id=13'>Ioan Coman</a> (Lica), <a href='/nou/index.php?page=artist&id=31'>Alin Teglas</a> (Pintea), <a href='/nou/index.php?page=artist&id=5'>Adrian Ancuta</a> (Comisarul), <a href='/nou/index.php?page=artist&id=25'>Otilia Patrascu</a> (Soacra), <a href='/nou/index.php?page=artist&id=28'>Ada Simionica</a> (Marti, Uta, Drumeata)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=764">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+						</div>
+		
+		<div class="lineContainer" style="margin-top: 20px">
+							<div class="lineContainerTitle star"><div><a id="section_revista"></a>Sectia Revista</div></div>
+							
+			<!--<div class="downArrow"></div>-->
+		</div>
+
+		<div>
+							<div class="programItem ">
+						<h2 style="font-size: 16px;">Vineri, 6 Noiembrie, ora 18:30 - <span>sala Teatrului „Toma Caragiu” - Sold Out</span></h2>
+						<h1 style="color: #1B5F3C;">Contele de Monte Cristo</h1>
+						<p>adaptare de Adriana Dragut Jighirgiu dupa Alexandre Dumas</p>
+						<!---->
+												<p>regia: muzica si libretul Eduard Petru Jighirgiu</p>
+												<!--<p>scenografia: Alina Herescu</p>-->
+						<!---->
+						<!--<p>coregrafia: Valentina Boldurescu</p>-->
+						<!-- <p>asistent regie: Adriana Dragut Jighirgiu<br />
+video design: Andrei Cozlac <br />
+lighting design: Ionut Aldea<br />
+asistent scenografie: Aurel Asanache <br />
+antrenor lupte scenice: Andrei Mihail Dominte<br />
+vocal coach: Elena Claudia Hanghiuc<br />
+machiaj de scena: Madalina Alexandra Mirica<br />
+graphic design si identitate vizuala: Aurel Asanache<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=94'>Vlad Nicolici</a> (Edmond Dantes), Melissa Antonesi (Mercedes), <a href='/nou/index.php?page=artist&id=76'>Andrei Radu</a> (Fernand Mondego), <a href='/nou/index.php?page=artist&id=6'>Karl Baker</a> (Baronul Eugene Danglars), Andrei Tomescu (Contele de Villefort), <a href='/nou/index.php?page=artist&id=41'>George Capanu</a> (Tatal lui Edmond), Robert Ciupitu (Caderousse), <a href='/nou/index.php?page=artist&id=39'>Nico</a> / Adriana Dragut Jighirgiu (Doica), <a href='/nou/index.php?page=artist&id=78'>Robert Oprea</a> (Morrel, Patronul vasului Faraon), Tomy Weissbuch / David Petru Jighirgiu (Gerard, acolitul lui Danglars), <a href='/nou/index.php?page=artist&id=7'>Ion Radu Burlan</a> (Abbe Faria), <a href='/nou/index.php?page=artist&id=56'>Nelu Neagoe</a> (Jacopo, pescar), <a href='/nou/index.php?page=artist&id=84'>Dragos Maxim</a> (Bertuccio, pescar), <a href='/nou/index.php?page=artist&id=97'>Eduard Stoica</a> (Albert Mondego), <a href='/nou/index.php?page=artist&id=43'>Romeo Zaharia</a> (Comisarul / Contele Andrea Cavalcanti), <a href='/nou/index.php?page=artist&id=91'>Madalina Dinu</a> (Printesa Haydee), <a href='/nou/index.php?page=artist&id=21'>Cristina Moldoveanu</a> (Judecatoarea)<br />
+<br />
+<a href='/nou/index.php?page=artist&id=48'>Petty Musa</a>, Razvan Hanganu, Svetlana Pavel, Roxana Valeanu, Oana Hanganu, Alexandra Mihaela Dumitrescu, Ionut Macinic, Robert Anton, Lucian Vasilescu, Sebastian Vasile Paun, Yasmin-Cristina Tanase, Melissa-Valentina Tanase (figuratie speciala)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=729">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Sambata, 7 Noiembrie, ora 18:30 - <span>sala Teatrului „Toma Caragiu”</span></h2>
+						<h1 style="color: #1B5F3C;">Birlic</h1>
+						<p>dupa Tudor Musatescu si Sica Alexandrescu</p>
+						<!---->
+												<p>regia: Dan Tudor</p>
+												<!--<p>scenografia: <a href='/nou/index.php?page=artist&id=36'>Ovidiu Pascal</a></p>-->
+						<!---->
+						<!---->
+						<!-- <p>adaptarea scenica, muzica si ilustratia muzicala: Dan Tudor<br />
+lighting design: Lucian Moga<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=73'>Cosmin Sofron</a> (Iancu Iabrasu, Matache), <a href='/nou/index.php?page=artist&id=54'>George Liviu Frincu</a> (Costache Perjoiu), <a href='/nou/index.php?page=artist&id=68'>Dana Vulc</a> (Muti Rosmarin), <a href='/nou/index.php?page=artist&id=84'>Dragos Maxim</a> (Dan Ceptureanu), <a href='/nou/index.php?page=artist&id=78'>Robert Oprea</a> (Titi), <a href='/nou/index.php?page=artist&id=6'>Karl Baker</a> (Misu Trestioreanu), <a href='/nou/index.php?page=artist&id=47'>Manuela Alionte Frincu</a> (Vera Perjoiu), Alexandra Raduta (Anisoara), Paula Trifu (Olga), <a href='/nou/index.php?page=artist&id=45'>Rodica Alexandru</a> (Lenuta Georgescu), <a href='/nou/index.php?page=artist&id=48'>Petty Musa</a> (Erji), <a href='/nou/index.php?page=artist&id=41'>George Capanu</a> (Dumitrescu), <a href='/nou/index.php?page=artist&id=43'>Romeo Zaharia</a> (Stanoiu)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=684">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Sambata, 7 Noiembrie, ora 18:30 - <span>sala Teatrului „Toma Caragiu” - Suspendat</span></h2>
+						<h1 style="color: #1B5F3C;">Contele de Monte Cristo</h1>
+						<p>adaptare de Adriana Dragut Jighirgiu dupa Alexandre Dumas</p>
+						<!---->
+												<p>regia: muzica si libretul Eduard Petru Jighirgiu</p>
+												<!--<p>scenografia: Alina Herescu</p>-->
+						<!---->
+						<!--<p>coregrafia: Valentina Boldurescu</p>-->
+						<!-- <p>asistent regie: Adriana Dragut Jighirgiu<br />
+video design: Andrei Cozlac <br />
+lighting design: Ionut Aldea<br />
+asistent scenografie: Aurel Asanache <br />
+antrenor lupte scenice: Andrei Mihail Dominte<br />
+vocal coach: Elena Claudia Hanghiuc<br />
+machiaj de scena: Madalina Alexandra Mirica<br />
+graphic design si identitate vizuala: Aurel Asanache<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=94'>Vlad Nicolici</a> (Edmond Dantes), Melissa Antonesi (Mercedes), <a href='/nou/index.php?page=artist&id=76'>Andrei Radu</a> (Fernand Mondego), <a href='/nou/index.php?page=artist&id=6'>Karl Baker</a> (Baronul Eugene Danglars), Andrei Tomescu (Contele de Villefort), <a href='/nou/index.php?page=artist&id=41'>George Capanu</a> (Tatal lui Edmond), Robert Ciupitu (Caderousse), <a href='/nou/index.php?page=artist&id=39'>Nico</a> / Adriana Dragut Jighirgiu (Doica), <a href='/nou/index.php?page=artist&id=78'>Robert Oprea</a> (Morrel, Patronul vasului Faraon), Tomy Weissbuch / David Petru Jighirgiu (Gerard, acolitul lui Danglars), <a href='/nou/index.php?page=artist&id=7'>Ion Radu Burlan</a> (Abbe Faria), <a href='/nou/index.php?page=artist&id=56'>Nelu Neagoe</a> (Jacopo, pescar), <a href='/nou/index.php?page=artist&id=84'>Dragos Maxim</a> (Bertuccio, pescar), <a href='/nou/index.php?page=artist&id=97'>Eduard Stoica</a> (Albert Mondego), <a href='/nou/index.php?page=artist&id=43'>Romeo Zaharia</a> (Comisarul / Contele Andrea Cavalcanti), <a href='/nou/index.php?page=artist&id=91'>Madalina Dinu</a> (Printesa Haydee), <a href='/nou/index.php?page=artist&id=21'>Cristina Moldoveanu</a> (Judecatoarea)<br />
+<br />
+<a href='/nou/index.php?page=artist&id=48'>Petty Musa</a>, Razvan Hanganu, Svetlana Pavel, Roxana Valeanu, Oana Hanganu, Alexandra Mihaela Dumitrescu, Ionut Macinic, Robert Anton, Lucian Vasilescu, Sebastian Vasile Paun, Yasmin-Cristina Tanase, Melissa-Valentina Tanase (figuratie speciala)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=729">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Sambata, 14 Noiembrie, ora 18:30 - <span>sala Teatrului „Toma Caragiu”</span></h2>
+						<h1 style="color: #1B5F3C;">Floare de cactus</h1>
+						<p>de Pierre Barillet si Pierre Gredy</p>
+						<!--<p>traducerea: Angela Plati</p>-->
+												<p>regia: <a href='/nou/index.php?page=artist&id=8'>Dragos Campan</a></p>
+												<!--<p>scenografia: Maria Dore</p>-->
+						<!---->
+						<!---->
+						<!-- <p>lighting design: Ionut Aldea<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=73'>Cosmin Sofron</a> (Dr. Julien Desforges), <a href='/nou/index.php?page=artist&id=68'>Dana Vulc</a> (Stephane Vigneau), Paula Trifu (Antonia), <a href='/nou/index.php?page=artist&id=94'>Vlad Nicolici</a> (Igor), <a href='/nou/index.php?page=artist&id=78'>Robert Oprea</a> (Norbert Chatillon), <a href='/nou/index.php?page=artist&id=46'>Mihaela Dutu</a> (Doamna Durand-Benechol), <a href='/nou/index.php?page=artist&id=31'>Alin Teglas</a> (Domnul Cochet), Alexandra Dumitrescu (Primavara lui Boticelli)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=784">Detalii Spectacol</a></div></div></div></div>
+
+												<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=rezervare&id=5305">Rezerva</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Bilete</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=reservation_proxy&id=5305">Rezerva</a></div></div></div></div>-->
+						<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="https://www.entertix.ro/events/42127/floare-de-cactus-14-november-2026-teatrul-toma-caragiu-ploiesti.html" target="_blank">Cumpara online</a></div></div></div></div>
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Duminica, 15 Noiembrie, ora 18:30 - <span>sala Teatrului „Toma Caragiu” - Sold Out</span></h2>
+						<h1 style="color: #1B5F3C;">Tenor de imprumut</h1>
+						<p>de Ken Ludwig</p>
+						<!--<p>traducerea: Ioan Coman</p>-->
+												<p>regia: Dan Tudor</p>
+												<!--<p>scenografia: Cristian Marin</p>-->
+						<!--<p>muzica: Dan Tudor</p>-->
+						<!---->
+						<!-- <p>lighting design: Lucian Moga<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=54'>George Liviu Frincu</a> (Max), <a href='/nou/index.php?page=artist&id=73'>Cosmin Sofron</a> (Saunders), <a href='/nou/index.php?page=artist&id=47'>Manuela Alionte Frincu</a> (Maggie), <a href='/nou/index.php?page=artist&id=84'>Dragos Maxim</a> (Tito Merelli), <a href='/nou/index.php?page=artist&id=68'>Dana Vulc</a> (Maria), <a href='/nou/index.php?page=artist&id=78'>Robert Oprea</a> (Frank), <a href='/nou/index.php?page=artist&id=19'>Nadiana Salagean</a> (Diana), Mihaela Rus (Julia)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=841">Detalii Spectacol</a></div></div></div></div>
+
+												<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=rezervare&id=5307">Rezerva</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Bilete</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=reservation_proxy&id=5307">Rezerva</a></div></div></div></div>-->
+						<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="https://www.entertix.ro/events/42129/tenor-de-mprumut-15-november-2026-teatrul-toma-caragiu-ploiesti.html" target="_blank">Cumpara online</a></div></div></div></div>
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Sambata, 21 Noiembrie, ora 19:00 - <span>Sala Mare a Teatrului „Alexandru Davila” Pitesti, in cadrul celei de-a V-a editii a Festivalului International de Teatru „Liviu Ciulei”</span></h2>
+						<h1 style="color: #1B5F3C;">Tenor de imprumut</h1>
+						<p>de Ken Ludwig</p>
+						<!--<p>traducerea: Ioan Coman</p>-->
+												<p>regia: Dan Tudor</p>
+												<!--<p>scenografia: Cristian Marin</p>-->
+						<!--<p>muzica: Dan Tudor</p>-->
+						<!---->
+						<!-- <p>lighting design: Lucian Moga<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=54'>George Liviu Frincu</a> (Max), <a href='/nou/index.php?page=artist&id=73'>Cosmin Sofron</a> (Saunders), <a href='/nou/index.php?page=artist&id=47'>Manuela Alionte Frincu</a> (Maggie), <a href='/nou/index.php?page=artist&id=84'>Dragos Maxim</a> (Tito Merelli), <a href='/nou/index.php?page=artist&id=68'>Dana Vulc</a> (Maria), <a href='/nou/index.php?page=artist&id=78'>Robert Oprea</a> (Frank), <a href='/nou/index.php?page=artist&id=19'>Nadiana Salagean</a> (Diana), Mihaela Rus (Julia)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=841">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Vineri, 27 Noiembrie, ora 18:30 - <span>sala Teatrului „Toma Caragiu”</span></h2>
+						<h1 style="color: #1B5F3C;">La vita e bella</h1>
+						<p>text: Cornel Udrea, cuplete: Aurel Storin</p>
+						<!---->
+												<p>regia: Marcela Timiras</p>
+												<!--<p>scenografia: <a href='/nou/index.php?page=artist&id=36'>Ovidiu Pascal</a></p>-->
+						<!---->
+						<!--<p>coregrafia: Marcela Timiras</p>-->
+						<!-- <p>orchestratii: Ciprian Cornita<br />
+asistent regie: <a href='/nou/index.php?page=artist&id=54'>George Liviu Frincu</a><br />
+video si light design: Ionut Aldea<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=46'>Mihaela Dutu</a>, <a href='/nou/index.php?page=artist&id=54'>George Liviu Frincu</a>, Mihaela Rus, <a href='/nou/index.php?page=artist&id=84'>Dragos Maxim</a>, <a href='/nou/index.php?page=artist&id=45'>Rodica Alexandru</a>, <a href='/nou/index.php?page=artist&id=48'>Petty Musa</a>;<br />
+<br />
+solisti: <a href='/nou/index.php?page=artist&id=39'>Nico</a>, <a href='/nou/index.php?page=artist&id=40'>Daniela Raduica</a>, <a href='/nou/index.php?page=artist&id=91'>Madalina Dinu</a>, <a href='/nou/index.php?page=artist&id=43'>Romeo Zaharia</a>, <a href='/nou/index.php?page=artist&id=41'>George Capanu</a>, <a href='/nou/index.php?page=artist&id=97'>Eduard Stoica</a>;<br />
+<br />
+backing vocalist: Maria-Alexia Rosca;<br />
+<br />
+<br />
+<a href='/nou/index.php?page=artist&id=37'>Baletul Majestic</a>: Razvan Hanganu, Svetlana Pavel (solisti balet), Yasmin-Cristina Tanase, Melissa-Valentina Tanase, Roxana Valeanu, Oana Hanganu, Alexandra Mihaela Dumitrescu, Ana-Maria Pietro, Ionut Macinic, Robert Anton, Lucian Vasilescu, Sebastian Paun;<br />
+<br />
+<a href='/nou/index.php?page=artist&id=38'>Orchestra Majestic</a>: Ciprian Cornita (clape), Cristian Florea (clape), Laurentiu Matei (chitara solo), Laurentiu Horjea (chitara bas), Dragos Mihu Dragomir (tobe), Razvan Trifan (saxofon)<br />
+<br />
+Dirijor: <a href='/nou/index.php?page=artist&id=50'>Viorel Gavrila</a></p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=639">Detalii Spectacol</a></div></div></div></div>
+
+												<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=rezervare&id=5323">Rezerva</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Bilete</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=reservation_proxy&id=5323">Rezerva</a></div></div></div></div>-->
+						<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="https://www.entertix.ro/events/42555/la-vita-bella-27-november-2026-teatrul-toma-caragiu-ploiesti.html" target="_blank">Cumpara online</a></div></div></div></div>
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Sambata, 28 Noiembrie, ora 18:30 - <span>sala Teatrului „Toma Caragiu”</span></h2>
+						<h1 style="color: #1B5F3C;">Birlic</h1>
+						<p>dupa Tudor Musatescu si Sica Alexandrescu</p>
+						<!---->
+												<p>regia: Dan Tudor</p>
+												<!--<p>scenografia: <a href='/nou/index.php?page=artist&id=36'>Ovidiu Pascal</a></p>-->
+						<!---->
+						<!---->
+						<!-- <p>adaptarea scenica, muzica si ilustratia muzicala: Dan Tudor<br />
+lighting design: Lucian Moga<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=73'>Cosmin Sofron</a> (Iancu Iabrasu, Matache), <a href='/nou/index.php?page=artist&id=54'>George Liviu Frincu</a> (Costache Perjoiu), <a href='/nou/index.php?page=artist&id=68'>Dana Vulc</a> (Muti Rosmarin), <a href='/nou/index.php?page=artist&id=84'>Dragos Maxim</a> (Dan Ceptureanu), <a href='/nou/index.php?page=artist&id=78'>Robert Oprea</a> (Titi), <a href='/nou/index.php?page=artist&id=6'>Karl Baker</a> (Misu Trestioreanu), <a href='/nou/index.php?page=artist&id=47'>Manuela Alionte Frincu</a> (Vera Perjoiu), Alexandra Raduta (Anisoara), Paula Trifu (Olga), <a href='/nou/index.php?page=artist&id=45'>Rodica Alexandru</a> (Lenuta Georgescu), <a href='/nou/index.php?page=artist&id=48'>Petty Musa</a> (Erji), <a href='/nou/index.php?page=artist&id=41'>George Capanu</a> (Dumitrescu), <a href='/nou/index.php?page=artist&id=43'>Romeo Zaharia</a> (Stanoiu)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=684">Detalii Spectacol</a></div></div></div></div>
+
+												<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=rezervare&id=5324">Rezerva</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Bilete</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=reservation_proxy&id=5324">Rezerva</a></div></div></div></div>-->
+						<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="https://www.entertix.ro/events/42556/birlic-28-november-2026-teatrul-toma-caragiu-ploiesti.html" target="_blank">Cumpara online</a></div></div></div></div>
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Duminica, 29 Noiembrie, ora 18:30 - <span>sala Teatrului „Toma Caragiu”</span></h2>
+						<h1 style="color: #1B5F3C;">Tenor de imprumut</h1>
+						<p>de Ken Ludwig</p>
+						<!--<p>traducerea: Ioan Coman</p>-->
+												<p>regia: Dan Tudor</p>
+												<!--<p>scenografia: Cristian Marin</p>-->
+						<!--<p>muzica: Dan Tudor</p>-->
+						<!---->
+						<!-- <p>lighting design: Lucian Moga<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=54'>George Liviu Frincu</a> (Max), <a href='/nou/index.php?page=artist&id=73'>Cosmin Sofron</a> (Saunders), <a href='/nou/index.php?page=artist&id=47'>Manuela Alionte Frincu</a> (Maggie), <a href='/nou/index.php?page=artist&id=84'>Dragos Maxim</a> (Tito Merelli), <a href='/nou/index.php?page=artist&id=68'>Dana Vulc</a> (Maria), <a href='/nou/index.php?page=artist&id=78'>Robert Oprea</a> (Frank), <a href='/nou/index.php?page=artist&id=19'>Nadiana Salagean</a> (Diana), Mihaela Rus (Julia)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=841">Detalii Spectacol</a></div></div></div></div>
+
+												<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=rezervare&id=5325">Rezerva</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Bilete</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=reservation_proxy&id=5325">Rezerva</a></div></div></div></div>-->
+						<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="https://www.entertix.ro/events/42557/tenor-de-mprumut-29-november-2026-teatrul-toma-caragiu-ploiesti.html" target="_blank">Cumpara online</a></div></div></div></div>
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+						</div>
+		
+		<div class="lineContainer" style="margin-top: 20px">
+							<div class="lineContainerTitle star"><div><a id="section_animatie"></a>Sectia Animatie</div></div>
+							
+			<!--<div class="downArrow"></div>-->
+		</div>
+
+		<div>
+							<div class="programItem ">
+						<h2 style="font-size: 16px;">Miercuri, 4 Noiembrie, ora 11:00 - <span>sala Teatrului de Animatie Imaginario</span></h2>
+						<h1 style="color: #1B5F3C;">Cartea junglei</h1>
+						<p>text si libret: Eduard Petru Jighirgiu</p>
+						<!---->
+												<p>regia: Eduard Petru Jighirgiu</p>
+												<!--<p>scenografia: Adriana Dragut Jighirgiu</p>-->
+						<!--<p>muzica: Eduard Petru Jighirgiu</p>-->
+						<!--<p>coregrafia: Valentina Boldurescu</p>-->
+						<!-- <p>lighting design: Ionut Aldea<br />
+asistent lighting design: Mircea Usvat<br />
+<br />
+videoproiectie: Acting Dream Musical Theater <br />
+<br />
+cu: Radu Matei Iordache (Mowgli), <a href='/nou/index.php?page=artist&id=53'>Lucian Orbean</a> (Baloo), Andreea Alice Preda (Bagheera), <a href='/nou/index.php?page=artist&id=80'>Lacramioara Bradoschi</a> (Raksha, Sarpele Kaa, Maimuta), <a href='/nou/index.php?page=artist&id=63'>Paul Niculae</a> (Colonelul Hathi, Maimuta), <a href='/nou/index.php?page=artist&id=56'>Nelu Neagoe</a> (Regele Louie), <a href='/nou/index.php?page=artist&id=97'>Eduard Stoica</a> (Shere Khan, Maimuta), Priya Frincu (Shanti, pui de elefant, Maimuta), <a href='/nou/index.php?page=artist&id=67'>Ioana Rosu</a> (Elefant, Maimuta, Vulturi), <a href='/nou/index.php?page=artist&id=86'>Nuta Ilie</a> (Lup, Elefant, Maimuta, Vultur), Crina Zvoboda (Lup, Elefant, Maimuta, Vultur), Vlad Pelin (Lup, Elefant, Maimuta, Vultur), Arina Vrabie (Elefant, Lup, Maimuta), Yasmin-Cristina Tanase (Lup, Elefant, Maimuta), Melissa-Valentina Tanase (Lup, Elefant, Maimuta), <a href='/nou/index.php?page=artist&id=64'>Catalin Radulescu</a> (Lup, Elefant, Maimuta), Sebastian Paun (Lup, Maimuta)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=789">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Joi, 5 Noiembrie, ora 10:15 - <span>sala Teatrului de Animatie Imaginario</span></h2>
+						<h1 style="color: #1B5F3C;">Cartea junglei</h1>
+						<p>text si libret: Eduard Petru Jighirgiu</p>
+						<!---->
+												<p>regia: Eduard Petru Jighirgiu</p>
+												<!--<p>scenografia: Adriana Dragut Jighirgiu</p>-->
+						<!--<p>muzica: Eduard Petru Jighirgiu</p>-->
+						<!--<p>coregrafia: Valentina Boldurescu</p>-->
+						<!-- <p>lighting design: Ionut Aldea<br />
+asistent lighting design: Mircea Usvat<br />
+<br />
+videoproiectie: Acting Dream Musical Theater <br />
+<br />
+cu: Radu Matei Iordache (Mowgli), <a href='/nou/index.php?page=artist&id=53'>Lucian Orbean</a> (Baloo), Andreea Alice Preda (Bagheera), <a href='/nou/index.php?page=artist&id=80'>Lacramioara Bradoschi</a> (Raksha, Sarpele Kaa, Maimuta), <a href='/nou/index.php?page=artist&id=63'>Paul Niculae</a> (Colonelul Hathi, Maimuta), <a href='/nou/index.php?page=artist&id=56'>Nelu Neagoe</a> (Regele Louie), <a href='/nou/index.php?page=artist&id=97'>Eduard Stoica</a> (Shere Khan, Maimuta), Priya Frincu (Shanti, pui de elefant, Maimuta), <a href='/nou/index.php?page=artist&id=67'>Ioana Rosu</a> (Elefant, Maimuta, Vulturi), <a href='/nou/index.php?page=artist&id=86'>Nuta Ilie</a> (Lup, Elefant, Maimuta, Vultur), Crina Zvoboda (Lup, Elefant, Maimuta, Vultur), Vlad Pelin (Lup, Elefant, Maimuta, Vultur), Arina Vrabie (Elefant, Lup, Maimuta), Yasmin-Cristina Tanase (Lup, Elefant, Maimuta), Melissa-Valentina Tanase (Lup, Elefant, Maimuta), <a href='/nou/index.php?page=artist&id=64'>Catalin Radulescu</a> (Lup, Elefant, Maimuta), Sebastian Paun (Lup, Maimuta)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=789">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Duminica, 8 Noiembrie, ora 11:00 - <span>sala Teatrului de Animatie Imaginario</span></h2>
+						<h1 style="color: #1B5F3C;">Inima rece</h1>
+						<p>adaptare de Cristian Pepino dupa Wilhelm Hauff</p>
+						<!---->
+												<p>regia: Cristian Pepino</p>
+												<!--<p>scenografia: Cristina Pepino</p>-->
+						<!--<p>muzica: Vasile Mihaila</p>-->
+						<!---->
+						<!-- <p>Silviu Neagoe (Peter Munch), <a href='/nou/index.php?page=artist&id=55'>Ana Maria Orbean</a> (Mama, Bucatar, Portarel), Arina Stefana Vrabie (Lizbeth, Bucatar), <a href='/nou/index.php?page=artist&id=86'>Nuta Ilie</a>/<a href='/nou/index.php?page=artist&id=63'>Paul Niculae</a> (Ezechiel, Portarel), <a href='/nou/index.php?page=artist&id=56'>Nelu Neagoe</a> (Patronul Cazinoului, Bucatar, Portarel), <a href='/nou/index.php?page=artist&id=58'>Lizica Sterea</a>/<a href='/nou/index.php?page=artist&id=77'>Diana Uta</a> (Doamna, Bucatar, Portarel), <a href='/nou/index.php?page=artist&id=64'>Catalin Radulescu</a> (Judecatorul, Portarel), <a href='/nou/index.php?page=artist&id=90'>Costel Dobrescu</a> (Hans), <a href='/nou/index.php?page=artist&id=53'>Lucian Orbean</a> (Omuletul de sticla, Michel Olandezul, Bucatar, Portarel)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=116">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Joi, 12 Noiembrie, ora 11:00 - <span>sala teatrului de Animatie</span></h2>
+						<h1 style="color: #1B5F3C;">Peter Pan</h1>
+						<p>adaptare de Cristian Mitescu dupa J.M.Barrie</p>
+						<!---->
+												<p>regia: Cristian Mitescu</p>
+												<!--<p>scenografia: Eugenia Tarasescu Jianu</p>-->
+						<!--<p>muzica: Viorel Andrinoiu</p>-->
+						<!--<p>coregrafia: Sergiu Ionut Anghel</p>-->
+						<!-- <p>cu: Vlad Pelin (Peter Pan), <a href='/nou/index.php?page=artist&id=80'>Lacramioara Bradoschi</a> (Clopotica, D-na Darling), <a href='/nou/index.php?page=artist&id=53'>Lucian Orbean</a> (Capitanul Hook, D-nul Darling), <a href='/nou/index.php?page=artist&id=63'>Paul Niculae</a> (Pirat Picior de Lemn), <a href='/nou/index.php?page=artist&id=55'>Ana Maria Orbean</a> (Wendy, salbatic, pirat), <a href='/nou/index.php?page=artist&id=58'>Lizica Sterea</a> (John, salbatic,pirat), <a href='/nou/index.php?page=artist&id=67'>Ioana Rosu</a> (Peter Pan, salbatic, pirat), <a href='/nou/index.php?page=artist&id=56'>Nelu Neagoe</a> (Nana, Peter Pan, salbatic, pirat)<br />
+<br />
+Recomandat copiilor peste 5 ani</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=196">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Duminica, 15 Noiembrie, ora 11:00 - <span>sala Teatrului de Animatie</span></h2>
+						<h1 style="color: #1B5F3C;">Peter Pan</h1>
+						<p>adaptare de Cristian Mitescu dupa J.M.Barrie</p>
+						<!---->
+												<p>regia: Cristian Mitescu</p>
+												<!--<p>scenografia: Eugenia Tarasescu Jianu</p>-->
+						<!--<p>muzica: Viorel Andrinoiu</p>-->
+						<!--<p>coregrafia: Sergiu Ionut Anghel</p>-->
+						<!-- <p>cu: Vlad Pelin (Peter Pan), <a href='/nou/index.php?page=artist&id=80'>Lacramioara Bradoschi</a> (Clopotica, D-na Darling), <a href='/nou/index.php?page=artist&id=53'>Lucian Orbean</a> (Capitanul Hook, D-nul Darling), <a href='/nou/index.php?page=artist&id=63'>Paul Niculae</a> (Pirat Picior de Lemn), <a href='/nou/index.php?page=artist&id=55'>Ana Maria Orbean</a> (Wendy, salbatic, pirat), <a href='/nou/index.php?page=artist&id=58'>Lizica Sterea</a> (John, salbatic,pirat), <a href='/nou/index.php?page=artist&id=67'>Ioana Rosu</a> (Peter Pan, salbatic, pirat), <a href='/nou/index.php?page=artist&id=56'>Nelu Neagoe</a> (Nana, Peter Pan, salbatic, pirat)<br />
+<br />
+Recomandat copiilor peste 5 ani</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=196">Detalii Spectacol</a></div></div></div></div>
+
+												<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=rezervare&id=5308">Rezerva</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Bilete</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=reservation_proxy&id=5308">Rezerva</a></div></div></div></div>-->
+						<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="https://www.entertix.ro/events/42130/peter-pan-15-november-2026-teatrul-de-animatie-imaginario-ploiesti.html" target="_blank">Cumpara online</a></div></div></div></div>
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Miercuri, 18 Noiembrie, ora 11:00 - <span>sala Teatrului de Animatie Imaginario</span></h2>
+						<h1 style="color: #1B5F3C;">Peter Pan</h1>
+						<p>adaptare de Cristian Mitescu dupa J.M.Barrie</p>
+						<!---->
+												<p>regia: Cristian Mitescu</p>
+												<!--<p>scenografia: Eugenia Tarasescu Jianu</p>-->
+						<!--<p>muzica: Viorel Andrinoiu</p>-->
+						<!--<p>coregrafia: Sergiu Ionut Anghel</p>-->
+						<!-- <p>cu: Vlad Pelin (Peter Pan), <a href='/nou/index.php?page=artist&id=80'>Lacramioara Bradoschi</a> (Clopotica, D-na Darling), <a href='/nou/index.php?page=artist&id=53'>Lucian Orbean</a> (Capitanul Hook, D-nul Darling), <a href='/nou/index.php?page=artist&id=63'>Paul Niculae</a> (Pirat Picior de Lemn), <a href='/nou/index.php?page=artist&id=55'>Ana Maria Orbean</a> (Wendy, salbatic, pirat), <a href='/nou/index.php?page=artist&id=58'>Lizica Sterea</a> (John, salbatic,pirat), <a href='/nou/index.php?page=artist&id=67'>Ioana Rosu</a> (Peter Pan, salbatic, pirat), <a href='/nou/index.php?page=artist&id=56'>Nelu Neagoe</a> (Nana, Peter Pan, salbatic, pirat)<br />
+<br />
+Recomandat copiilor peste 5 ani</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=196">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Joi, 19 Noiembrie, ora 11:00 - <span>sala Teatrului de Animatie Imaginario</span></h2>
+						<h1 style="color: #1B5F3C;">Peter Pan</h1>
+						<p>adaptare de Cristian Mitescu dupa J.M.Barrie</p>
+						<!---->
+												<p>regia: Cristian Mitescu</p>
+												<!--<p>scenografia: Eugenia Tarasescu Jianu</p>-->
+						<!--<p>muzica: Viorel Andrinoiu</p>-->
+						<!--<p>coregrafia: Sergiu Ionut Anghel</p>-->
+						<!-- <p>cu: Vlad Pelin (Peter Pan), <a href='/nou/index.php?page=artist&id=80'>Lacramioara Bradoschi</a> (Clopotica, D-na Darling), <a href='/nou/index.php?page=artist&id=53'>Lucian Orbean</a> (Capitanul Hook, D-nul Darling), <a href='/nou/index.php?page=artist&id=63'>Paul Niculae</a> (Pirat Picior de Lemn), <a href='/nou/index.php?page=artist&id=55'>Ana Maria Orbean</a> (Wendy, salbatic, pirat), <a href='/nou/index.php?page=artist&id=58'>Lizica Sterea</a> (John, salbatic,pirat), <a href='/nou/index.php?page=artist&id=67'>Ioana Rosu</a> (Peter Pan, salbatic, pirat), <a href='/nou/index.php?page=artist&id=56'>Nelu Neagoe</a> (Nana, Peter Pan, salbatic, pirat)<br />
+<br />
+Recomandat copiilor peste 5 ani</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=196">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Duminica, 22 Noiembrie, ora 11:00 - <span>sala Teatrului de Animatie Imaginario</span></h2>
+						<h1 style="color: #1B5F3C;">Califul Barza</h1>
+						<p>adaptare scenica de Oana Leahu dupa Wilhelm Hauff</p>
+						<!---->
+												<p>regia: Oana Leahu</p>
+												<!--<p>scenografia: Eugenia Tarasescu Jianu</p>-->
+						<!--<p>muzica: Zeno Apostolache Kiss</p>-->
+						<!---->
+						<!-- <p>light design: Daniel Klinger<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=55'>Ana Maria Orbean</a> (Beduin, Vrajitor, Dragon, Barza gratioasa), <a href='/nou/index.php?page=artist&id=77'>Diana Uta</a> (Beduin,Vrajitor, Cadana, Broscuta, Fata Morgana), <a href='/nou/index.php?page=artist&id=67'>Ioana Rosu</a> (Beduin, Vrajitor, Dragon, Broscuta, Pisica, Cadana, Fata Morgana), <a href='/nou/index.php?page=artist&id=80'>Lacramioara Bradoschi</a> (Beduin, Bufnita, Printesa Lusa, Cadana, Fata Morgana, Broscuta), <a href='/nou/index.php?page=artist&id=58'>Lizica Sterea</a> (Beduin, Invatatul Selim, Barza Clampanita, Dragon), <a href='/nou/index.php?page=artist&id=53'>Lucian Orbean</a> (Beduin, Vizirul Mansor), <a href='/nou/index.php?page=artist&id=56'>Nelu Neagoe</a> (Beduin, Califul Rasid), <a href='/nou/index.php?page=artist&id=63'>Paul Niculae</a> (Beduin, Negustorul, Vrajitorul Kasnur, Motan)<br />
+<br />
+Recomandat copiilor peste 5 ani</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=458">Detalii Spectacol</a></div></div></div></div>
+
+												<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=rezervare&id=5315">Rezerva</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Bilete</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=reservation_proxy&id=5315">Rezerva</a></div></div></div></div>-->
+						<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="https://www.entertix.ro/events/42259/califul-barza-22-november-2026-teatrul-de-animatie-imaginario-ploiesti.html" target="_blank">Cumpara online</a></div></div></div></div>
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Marti, 24 Noiembrie, ora 10:30 - <span>sala Teatrului de Animatie Imaginario</span></h2>
+						<h1 style="color: #1B5F3C;">Califul Barza</h1>
+						<p>adaptare scenica de Oana Leahu dupa Wilhelm Hauff</p>
+						<!---->
+												<p>regia: Oana Leahu</p>
+												<!--<p>scenografia: Eugenia Tarasescu Jianu</p>-->
+						<!--<p>muzica: Zeno Apostolache Kiss</p>-->
+						<!---->
+						<!-- <p>light design: Daniel Klinger<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=55'>Ana Maria Orbean</a> (Beduin, Vrajitor, Dragon, Barza gratioasa), <a href='/nou/index.php?page=artist&id=77'>Diana Uta</a> (Beduin,Vrajitor, Cadana, Broscuta, Fata Morgana), <a href='/nou/index.php?page=artist&id=67'>Ioana Rosu</a> (Beduin, Vrajitor, Dragon, Broscuta, Pisica, Cadana, Fata Morgana), <a href='/nou/index.php?page=artist&id=80'>Lacramioara Bradoschi</a> (Beduin, Bufnita, Printesa Lusa, Cadana, Fata Morgana, Broscuta), <a href='/nou/index.php?page=artist&id=58'>Lizica Sterea</a> (Beduin, Invatatul Selim, Barza Clampanita, Dragon), <a href='/nou/index.php?page=artist&id=53'>Lucian Orbean</a> (Beduin, Vizirul Mansor), <a href='/nou/index.php?page=artist&id=56'>Nelu Neagoe</a> (Beduin, Califul Rasid), <a href='/nou/index.php?page=artist&id=63'>Paul Niculae</a> (Beduin, Negustorul, Vrajitorul Kasnur, Motan)<br />
+<br />
+Recomandat copiilor peste 5 ani</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=458">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Miercuri, 25 Noiembrie, ora 11:00 - <span>sala Teatrului de Animatie Imaginario</span></h2>
+						<h1 style="color: #1B5F3C;">Califul Barza</h1>
+						<p>adaptare scenica de Oana Leahu dupa Wilhelm Hauff</p>
+						<!---->
+												<p>regia: Oana Leahu</p>
+												<!--<p>scenografia: Eugenia Tarasescu Jianu</p>-->
+						<!--<p>muzica: Zeno Apostolache Kiss</p>-->
+						<!---->
+						<!-- <p>light design: Daniel Klinger<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=55'>Ana Maria Orbean</a> (Beduin, Vrajitor, Dragon, Barza gratioasa), <a href='/nou/index.php?page=artist&id=77'>Diana Uta</a> (Beduin,Vrajitor, Cadana, Broscuta, Fata Morgana), <a href='/nou/index.php?page=artist&id=67'>Ioana Rosu</a> (Beduin, Vrajitor, Dragon, Broscuta, Pisica, Cadana, Fata Morgana), <a href='/nou/index.php?page=artist&id=80'>Lacramioara Bradoschi</a> (Beduin, Bufnita, Printesa Lusa, Cadana, Fata Morgana, Broscuta), <a href='/nou/index.php?page=artist&id=58'>Lizica Sterea</a> (Beduin, Invatatul Selim, Barza Clampanita, Dragon), <a href='/nou/index.php?page=artist&id=53'>Lucian Orbean</a> (Beduin, Vizirul Mansor), <a href='/nou/index.php?page=artist&id=56'>Nelu Neagoe</a> (Beduin, Califul Rasid), <a href='/nou/index.php?page=artist&id=63'>Paul Niculae</a> (Beduin, Negustorul, Vrajitorul Kasnur, Motan)<br />
+<br />
+Recomandat copiilor peste 5 ani</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=458">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Joi, 26 Noiembrie, ora 18:30 - <span>sala Teatrului de Animatie Imaginario</span></h2>
+						<h1 style="color: #1B5F3C;">Bekkanko</h1>
+						<p>de Asaya  Fujita</p>
+						<!--<p>traducerea: Vlad Massaci</p>-->
+												<p>regia: <a href='/nou/index.php?page=artist&id=20'>Cristi Juncu</a></p>
+												<!--<p>scenografia: Mihai Pastramagiu</p>-->
+						<!---->
+						<!---->
+						<!-- <p>lighting desing: Ionut Aldea<br />
+<br />
+cu: <a href='/nou/index.php?page=artist&id=7'>Ion Radu Burlan</a> (Bekkanko), <a href='/nou/index.php?page=artist&id=80'>Lacramioara Bradoschi</a> (Yuki), <a href='/nou/index.php?page=artist&id=63'>Paul Niculae</a> (Tatal lui Yuki), <a href='/nou/index.php?page=artist&id=74'>Ioana Farcas</a> (Baba Muntelui)<br />
+<a href='/nou/index.php?page=artist&id=96'>Visarion Udatu</a> (Primul Povestitor), <a href='/nou/index.php?page=artist&id=67'>Ioana Rosu</a> (Prima Povestitoare), <a href='/nou/index.php?page=artist&id=56'>Nelu Neagoe</a> / <a href='/nou/index.php?page=artist&id=88'>Stefan Iancu</a> (Al doilea Povestitor), <a href='/nou/index.php?page=artist&id=92'>Pamela Iobaji</a> (A doua Povestitoare)<br />
+<br />
+Pianistul: Cristian Florea<br />
+<br />
+Recomandat copiilor cu varsta peste 8 ani.</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=728">Detalii Spectacol</a></div></div></div></div>
+
+												<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=rezervare&id=5328">Rezerva</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Bilete</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=reservation_proxy&id=5328">Rezerva</a></div></div></div></div>-->
+						<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="https://www.entertix.ro/events/42554/bekkanko-26-november-2026-teatrul-de-animatie-imaginario-ploiesti.html" target="_blank">Cumpara online</a></div></div></div></div>
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Duminica, 29 Noiembrie, ora 11:00 - <span>sala Teatrului de Animatie</span></h2>
+						<h1 style="color: #1B5F3C;">Cartea junglei</h1>
+						<p>text si libret: Eduard Petru Jighirgiu</p>
+						<!---->
+												<p>regia: Eduard Petru Jighirgiu</p>
+												<!--<p>scenografia: Adriana Dragut Jighirgiu</p>-->
+						<!--<p>muzica: Eduard Petru Jighirgiu</p>-->
+						<!--<p>coregrafia: Valentina Boldurescu</p>-->
+						<!-- <p>lighting design: Ionut Aldea<br />
+asistent lighting design: Mircea Usvat<br />
+<br />
+videoproiectie: Acting Dream Musical Theater <br />
+<br />
+cu: Radu Matei Iordache (Mowgli), <a href='/nou/index.php?page=artist&id=53'>Lucian Orbean</a> (Baloo), Andreea Alice Preda (Bagheera), <a href='/nou/index.php?page=artist&id=80'>Lacramioara Bradoschi</a> (Raksha, Sarpele Kaa, Maimuta), <a href='/nou/index.php?page=artist&id=63'>Paul Niculae</a> (Colonelul Hathi, Maimuta), <a href='/nou/index.php?page=artist&id=56'>Nelu Neagoe</a> (Regele Louie), <a href='/nou/index.php?page=artist&id=97'>Eduard Stoica</a> (Shere Khan, Maimuta), Priya Frincu (Shanti, pui de elefant, Maimuta), <a href='/nou/index.php?page=artist&id=67'>Ioana Rosu</a> (Elefant, Maimuta, Vulturi), <a href='/nou/index.php?page=artist&id=86'>Nuta Ilie</a> (Lup, Elefant, Maimuta, Vultur), Crina Zvoboda (Lup, Elefant, Maimuta, Vultur), Vlad Pelin (Lup, Elefant, Maimuta, Vultur), Arina Vrabie (Elefant, Lup, Maimuta), Yasmin-Cristina Tanase (Lup, Elefant, Maimuta), Melissa-Valentina Tanase (Lup, Elefant, Maimuta), <a href='/nou/index.php?page=artist&id=64'>Catalin Radulescu</a> (Lup, Elefant, Maimuta), Sebastian Paun (Lup, Maimuta)</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=789">Detalii Spectacol</a></div></div></div></div>
+
+												<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=rezervare&id=5329">Rezerva</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Bilete</a></div></div></div></div>-->
+						<!--<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=reservation_proxy&id=5329">Rezerva</a></div></div></div></div>-->
+						<div style="width: 120px; margin-top: 5px; float: left; margin-left: 10px"><div class="rBLeft orange textCenter"><div class="rBRight"><div class="rBCenter"><a href="https://www.entertix.ro/events/42558/cartea-junglei-29-november-2026-teatrul-de-animatie-imaginario-ploiesti.html" target="_blank">Cumpara online</a></div></div></div></div>
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+						</div>
+		
+		<div class="lineContainer" style="margin-top: 20px">
+							<div class="lineContainerTitle star"><div><a id="section_evenimente"></a>Evenimente</div></div>
+							
+			<!--<div class="downArrow"></div>-->
+		</div>
+
+		<div>
+							<div class="programItem ">
+						<h2 style="font-size: 16px;">Luni, 2 Noiembrie, ora 18:00 - <span>sala Teatrului de Animatie</span></h2>
+						<h1 style="color: #1B5F3C;">Noroc sa ai</h1>
+						<p>de Cosmin Stanila</p>
+						<!---->
+												<p>regia: Adina Lazar</p>
+												<!--<p>scenografia: Bianca si Sabina Vesteman</p>-->
+						<!---->
+						<!---->
+						<!-- <p>sound design: Adrian Piciorea<br />
+video design: Tony Macpela<br />
+lighting design: Andrei Ignat<br />
+<br />
+distributia: <br />
+Elena: Denisse Moise / Irina Sibef<br />
+Diaconu (elevul): Voicu Aanitei / David Drugaru<br />
+George: Vladimir Purdel<br />
+Doamna Dobrin / Casierita: Mara Carutasu<br />
+Cristina (eleva): Mara Bugarin / Denisse Moise / Irina Sibef<br />
+Politistul Balan: Dragos Stoica <br />
+O voce: Andrei-Denis Stefan</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=844">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+									<div class="programItem borderTop">
+						<h2 style="font-size: 16px;">Miercuri, 4 Noiembrie, ora 19:00 - <span>sala Teatrului „Toma Caragiu”</span></h2>
+						<h1 style="color: #1B5F3C;">Proiectie film „3 zile in septembrie”</h1>
+						<p></p>
+						<!---->
+												<p>regia: Tudor Giurgiu</p>
+												<!--<p>scenografia: </p>-->
+						<!---->
+						<!---->
+						<!-- <p>Distributia: Andreea Vasile, Emilian Oprea, Conrad Mericoffer, Mirela Zeta, Emilia Popescu, Adela Popescu</p> -->
+												<div>
+						<div style="width: 120px; margin-top: 5px; float: left"><div class="rBLeft grey textCenter"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=spectacol&id=843">Detalii Spectacol</a></div></div></div></div>
+
+						
+						</div>
+						<div class="clear"></div>
+					</div>
+
+						</div>
+		
+
+						<div id="footer">
+							<div>www.teatruploiesti.ro</div>
+						</div>
+						
+					</div>
+				</td>
+				<td id="rightColumn">&nbsp;</td>
+			</tr>
+		</table>
+
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+var pageTracker = _gat._getTracker("UA-3919701-1");
+pageTracker._initData();
+pageTracker._trackPageview();
+</script>
+	</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+	<head>
+		<title>Teatrul Toma Caragiu Ploiesti</title>
+
+		<link rel="stylesheet" type="text/css" href="css/screen.css" />
+		<link rel="stylesheet" type="text/css" href="css/festival.css" />
+
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<script type="text/javascript" src="swfobject/swfobject.js"></script>
+		<script type="text/javascript" src="prototype/prototype-1.6.0.3.js"></script>
+		<script type="text/javascript" src="prototype/src/scriptaculous.js"></script>
+
+		
+						<meta property="og:image" content="http://www.teatruploiesti.ro/nou/index.php?page=image&v=2&file=1792414693_afis.jpeg&w=130&h=110&r=yes" />
+			<link rel="image_src" href="http://www.teatruploiesti.ro/nou/index.php?page=image&v=2&file=1792414693_afis.jpeg&w=130&h=110&r=yes" />
+						<meta property="og:description" content="Teatrul Toma Caragiu Ploiesti - Noroc sa ai - de Cosmin Stanila" />
+			<meta property="og:title" content="Teatrul Toma Caragiu Ploiesti - Noroc sa ai" />
+		
+		<script type="text/javascript" src="prototypeExtensions/showcase/showcase.js"></script>
+		<link rel="stylesheet" type="text/css" href="prototypeExtensions/myGallery/myGallery.css" />
+		<script type="text/javascript" src="prototypeExtensions/myGallery/myGallery.js"></script>
+		<style>
+			img, a, div {
+				behavior: url('pngfix/iepngfix.htc');
+			}
+		</style>
+		<script>
+
+			function mf(partB, partA){
+				document.write(partA+"@"+partB);
+			}//end function
+
+			Event.observe(window, 'load', function(){
+
+				$$(".submenuTrigger").each(function(el){
+
+
+					el.observe("mouseout", function(e){
+						if (!e.relatedTarget.hasClassName("subel")){
+							$(el.id+"1").setStyle({
+								display: "none"
+							});
+						}
+					});//end observe
+
+
+					el.observe("mouseover", function(e){
+						//display this submenu
+						$(el.id+"1").setStyle({
+							display: "block"
+						});
+
+						$(el.id+"1").observe("mouseout", function(e){
+							if (!e.relatedTarget.hasClassName("subel")){
+								$(el.id+"1").setStyle({
+									display: "none"
+								});
+							}
+						});
+					});//end observe
+				});//end each
+
+			});
+
+		</script>
+
+		<script type="text/javascript" src="javascript/jquery-1.8.3.min.js"></script>
+		<script type="text/javascript">
+		$.noConflict();
+
+		// this is a small helper extension i stole from
+		// http://www.texotela.co.uk/code/jquery/reverse/
+		// it merely reverses the order of a jQuery set.
+
+		(function($) {
+
+			
+
+		})(jQuery);
+		// Code that uses other library's $ can follow here.
+		</script>
+
+		<link href="javascript/jglance/jglance.css" rel="stylesheet" type="text/css">
+		<script type="text/javascript" src="javascript/jglance/jglance.js"></script>
+
+		<script type="text/javascript" src="javascript/collagePlus/jquery.collagePlus.js"></script>
+
+		<!-- styles -->
+		<link rel="stylesheet" href="javascript/jSquares-master/css/jsquares.css" type="text/css" media="all" />
+	
+		<!-- js -->
+	    <script src="javascript/jSquares-master/js/jquery.hoverintent.min.js" type="text/javascript"></script>
+		<script src="javascript/jSquares-master/js/jquery.jsquares.js" type="text/javascript"></script>
+		<script type="text/javascript">
+			jQuery(document).ready(function(){
+				jQuery('#js-container').jsquares();
+			});
+		</script>
+
+		<!-- style for jglance gallery -->
+		<style>
+		.hovered {
+			font-size: 11px;
+		    margin: 0 10px;
+		    padding: 5px;
+		    color: #000;
+		    background-color: #c1c1c1;
+		    background-color: rgba(231,234,234,0.9);
+		    -moz-white-space: nowrap;
+		    -webkit-white-space: nowrap;
+		    -o-white-space: nowrap;
+		    -ms-white-space: nowrap;
+		    white-space: nowrap;
+		    overflow: hidden;
+		    -moz-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -webkit-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -o-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -ms-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -moz-user-select: none;
+		    -moz-user-select: none;
+		    -o-user-select: none;
+		    -ms-user-select: none;
+		    user-select: none;
+		    cursor: default;
+		}
+
+
+		.lightbox-caption {
+		    background-color: #fff;
+		    border: 1px solid #C1C1C1;
+		    -moz-border-radius: 3px;
+		    -webkit-border-radius: 3px;
+		    -ms-border-radius: 3px;
+		    -o-border-radius: 3px;
+		    border-radius: 3px;
+		    color: #333;
+		    margin-top: 5px;
+		    padding: 10px;
+		}
+
+		.ww_magazine_item{
+			position: relative;
+		}
+
+		.ww_magazine_item .hover2{
+			position: absolute;
+			bottom: 5px;
+			left: 0px;
+
+			font-size: 11px;
+		    margin: 0 3px;
+		    padding: 5px;
+		    color: #000;
+		    background-color: #c1c1c1;
+		    background-color: rgba(231,234,234,0.7);
+		    overflow: hidden;
+		    -moz-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -webkit-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -o-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -ms-text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+		    -moz-user-select: none;
+		    -moz-user-select: none;
+		    -o-user-select: none;
+		    -ms-user-select: none;
+		    user-select: none;
+		    cursor: default;
+		}
+
+		</style>
+
+	</head>
+	<body>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%" height="100%">
+			<tr>
+				<td id="leftColumn">&nbsp;</td>
+				<td id="centerColumn" align="right" valign="top">
+					<div id="content">
+						<div id="header">
+							<div id="headerLogo" style="text-align: left"><a href="/nou/index.php"><img src="images/logo_new.png" style="height: 120px;"></a></div>
+							<div id="headerMenu">
+								<ul class="primaryMenu">
+									<li style="width: 80px;"><div class="rBLeft grey"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=festival&event=1">Festival TC</a></div></div></div></li>
+									<!--<li><div class="rBLeft grey"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=festival&event=3">Festival Jazz</a></div></div></div></li>-->
+<!--									<li><div class="rBLeft grey"><div class="rBRight"><div class="rBCenter"><a href="--><!--?page=cariere">Cariere</a></div></div></div></li>-->
+                                    <li style="width: 120px;">
+                                        <div id="s4" class="rBLeft grey submenuTrigger"><div class="rBRight"><div class="rBCenter"><a style="font-size: 14px; white-space: nowrap;" href="/nou/index.php?page=anunturi">Resurse umane</a></div></div></div>
+                                        <ul id="s41" class="submenu subel" style="width: 120px;">
+                                            <li class="subel"><a class="subel" href="/nou/index.php?page=anunturi">Anunturi</a></li>
+                                            <li class="subel"><a class="subel" href="/nou/index.php?page=transparenta">Transparenta</a></li>
+                                        </ul>
+                                    </li>
+									<!--
+									<li>
+										<div id="s4" class="rBLeft grey submenuTrigger"><div class="rBRight"><div class="rBCenter"><a href="#" onclick="return false;" style="text-decoration: none;">Evenimente</a></div></div></div>
+										<ul id="s41" class="submenu subel">
+																							<li class="subel"><a class="subel" href="/nou/index.php?page=festival&event=1" title="Festivaluri">Festivaluri</a></li>
+																							<li class="subel"><a class="subel" href="/nou/index.php?page=festival&event=4" title="Festivalul International de Jazz Ploiesti Hot Jazz Summit 2013">Festivalul Inter...</a></li>
+																							<li class="subel"><a class="subel" href="/nou/index.php?page=festival&event=7" title="FESTIVALULUI DE “JAZZ MANOUCHE” PLOIESTI - BUCHAREST">FESTIVALULUI DE...</a></li>
+																					</ul>
+									</li>
+									-->
+									<li>
+										<div id="s3" class="rBLeft grey submenuTrigger"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=sectie_spectacole&sectie=papusi">Animatie</a></div></div></div>
+										<ul id="s31" class="submenu subel">
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_spectacole&sectie=papusi">Spectacole</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_artisti&sectie=papusi">Artisti</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=page&id=3">Prezentare</a></li>
+										</ul>
+									</li>
+									<li>
+										<div id="s2" class="rBLeft grey submenuTrigger"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=sectie_spectacole&sectie=revista">Revista</a></div></div></div>
+										<ul id="s21" class="submenu subel">
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_spectacole&sectie=revista">Spectacole</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_artisti&sectie=revista">Artisti</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=page&id=2">Prezentare</a></li>
+										</ul>
+									</li>
+									<li>
+										<div id="s1" class="rBLeft grey submenuTrigger"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=sectie_spectacole&sectie=drama">Drama</a></div></div></div>
+										<ul id="s11" class="submenu subel">
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_spectacole&sectie=drama">Spectacole</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=sectie_artisti&sectie=drama">Artisti</a></li>
+											<li class="subel"><a class="subel" href="/nou/index.php?page=page&id=1">Prezentare</a></li>
+										</ul>
+									</li>
+									<li><div class="rBLeft grey"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=4">Prezentare</a></div></div></div></li>
+								</ul>
+								<div id="headerMenu" style="margin-top: 10px;">
+								</ul>
+								<div class="clear"></div>
+								<ul class="secundaryMenu">
+									<li><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=parteneri">Prietenii teatrului</a></div></div></div></li>
+									<li style="width: 75px"><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=5">Contact</a></div></div></div></li>
+									<!-- <li><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=program_spectacole&week=current">Program spectacole</a></div></div></div></li> -->
+									<li><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=program_spectacole_full">Program spectacole</a></div></div></div></li>
+									<li><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=6">Agentie de bilete</a></div></div></div></li>
+									<!-- <li style="width: 100px;"><div class="rBLeft orange"><div class="rBRight"><div class="rBCenter"><a href="/nou/index.php?page=page&id=11">Regulament</a></div></div></div></li> -->
+
+								</ul>
+								<div class="clear"></div>
+							</div>
+						</div>
+
+
+<!-- begin top info -->
+<div class="topInfo withImage">
+	<div class="topInfoFoto"><img src="/nou/index.php?page=image&v=2&file=1792414693_afis.jpeg&w=220&r=yes" /></div>	
+	<div></div>
+	<div class="topInfoRight">
+		<h1>Noroc sa ai</h1>
+		<p>de Cosmin Stanila</p>
+				<p class="big">regia: Adina Lazar</p>		<p>scenografia: Bianca si Sabina Vesteman</p>						<p>sound design: Adrian Piciorea<br />
+video design: Tony Macpela<br />
+lighting design: Andrei Ignat<br />
+<br />
+distributia: <br />
+Elena: Denisse Moise / Irina Sibef<br />
+Diaconu (elevul): Voicu Aanitei / David Drugaru<br />
+George: Vladimir Purdel<br />
+Doamna Dobrin / Casierita: Mara Carutasu<br />
+Cristina (eleva): Mara Bugarin / Denisse Moise / Irina Sibef<br />
+Politistul Balan: Dragos Stoica <br />
+O voce: Andrei-Denis Stefan</p>
+		<div style="margin-top: 20px; height: 40px;">
+			<div style="height: 25px; overflow: hidden; float: right;">
+				<script type="text/javascript">
+                //<![CDATA[
+                (function() {
+                    document.write('<iframe src="https://www.facebook.com/plugins/like.php?href=http%3A%2F%2Fwww.teatruploiesti.ro%2Fnou%2Findex.php%3Fpage%3Dspectacol%26id%3D844&amp;send=false&amp;layout=button_count&amp;width=120&amp;show_faces=false&amp;action=like&amp;colorscheme=light&amp;font&amp;height=20" scrolling="no" frameborder="0" style="border:none; overflow:hidden; width:120px; height:35px;"></iframe>');
+                })();
+                //]]>
+                </script>
+			</div>
+			<div style="float: right;">
+                <script type="text/javascript">
+                //<![CDATA[
+                (function() {
+                    document.write('<a href="https://twitter.com/share" class="twitter-share-button" data-url="http://www.teatruploiesti.ro/nou/index.php?page=spectacol&id=844" data-text="NOROC SA AI">Tweet</a>');
+                    var s = document.createElement('SCRIPT'), s1 = document.getElementsByTagName('SCRIPT')[0];
+                    s.type = 'text/javascript';
+                    s.async = true;
+                    s.src = 'https://platform.twitter.com/widgets.js';
+                    s1.parentNode.insertBefore(s, s1);
+                })();
+                //]]>
+                </script>
+            </div>
+            <div style="float: right;">
+                <script type="text/javascript">
+                //<![CDATA[
+                  // (function() {
+                  //   document.write('<div class="g-plusone" data-size="medium" data-width="200" data-href="http://www.teatruploiesti.ro/nou/index.php?page=spectacol&id=844"></div>');
+                  //   var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;
+                  //   po.src = 'https://apis.google.com/js/plusone.js';
+                  //   var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);
+                  // })();
+                  //]]>
+                </script>
+            </div>
+		</div>
+							<div class="playInfo">
+						<div class="time">1h 50 min.</div>
+						<div class="type"></div>
+					</div>
+						<div class="clear"></div>
+	</div>	
+	<div class="clear"></div>
+</div>
+<!-- end top info -->
+
+<br/>
+
+<!-- begin play youtube video -->
+<!-- end play youtube video -->
+
+<!-- begin play info -->
+<div class="description" style='margin-top: 10px; font-size: 16px; line-height: 25px;'>Pornind de la cazul real al unui cadru didactic care a pierdut fondul clasei la pacanele, „Noroc sa ai” atinge un punct nevralgic al societatii romanesti contemporane, o problema de sanatate publica: jocul de noroc patologic, provocat de invazia tot mai agresiva a cazinourilor. Intr-un stat care esueaza in a-si proteja cetatenii de mecanismele abile ale industriei, simptomele degradarii morale se vad chiar si la cei care ar trebui sa fie busole etice: dascalii si formatorii.<br />
+Textul isi propune sa inteleaga perspectiva si lupta dependentului care nu are alta solutie decat jocul. Personajul principal e Elena, o profesoara de limba si literatura romana prinsa in incercarea de a recupera banii pe care i-a pierdut la aparate. Pentru asta are nevoie de si mai multi bani, dar si de putin noroc. Scindata intre adictie, responsabilitatile meseriei de profesor si o casnicie problematica, viata dubla a Elenei devine un pariu greu de castigat.<br />
+<br />
+*Spectacol recomandat persoanelor cu varsta peste 14 ani.<br />
+<br />
+O coproductie Teatrul Masca &Trupa Tais, proiect co-finantat de AFCN.</div><!-- end play info -->
+<br/>
+<div id="gallery2"></div>
+
+<!-- begin gallery -->
+
+<script>
+(function($) {
+
+	var inLightBox = function(photo) {
+	    if ( !photo.caption ) { return; }
+	    return $('<div />').addClass( 'lightbox-caption' ).html( photo.caption );
+	};
+	
+	var hovered = function(photo) {
+    	return $('<div />').addClass( 'hovered' ).html( photo.caption );
+    };
+	
+
+	var photos = [{filename:'assets/1792414841_Anca_Mavro_(1).jpeg',width:1024,height:683,caption: '<strong><i>Noroc sa ai</i></strong><br/><br/>foto: Anca Mavro',thumbnail:'assets/1792414841_Anca_Mavro_(1).jpeg'},{filename:'assets/1792414850_Anca_Mavro_(2).jpeg',width:1024,height:683,caption: '<strong><i>Noroc sa ai</i></strong><br/><br/>foto: Anca Mavro',thumbnail:'assets/1792414850_Anca_Mavro_(2).jpeg'},{filename:'assets/1792414860_Anca_Mavro_(3).jpeg',width:1024,height:683,caption: '<strong><i>Noroc sa ai</i></strong><br/><br/>foto: Anca Mavro',thumbnail:'assets/1792414860_Anca_Mavro_(3).jpeg'},{filename:'assets/1792414871_Anca_Mavro_(4).jpeg',width:1024,height:683,caption: '<strong><i>Noroc sa ai</i></strong><br/><br/>foto: Anca Mavro',thumbnail:'assets/1792414871_Anca_Mavro_(4).jpeg'},{filename:'assets/1792414882_Anca_Mavro_(5).jpeg',width:1024,height:683,caption: '<strong><i>Noroc sa ai</i></strong><br/><br/>foto: Anca Mavro',thumbnail:'assets/1792414882_Anca_Mavro_(5).jpeg'},{filename:'assets/1792414895_Anca_Mavro_(6).jpeg',width:1024,height:683,caption: '<strong><i>Noroc sa ai</i></strong><br/><br/>foto: Anca Mavro',thumbnail:'assets/1792414895_Anca_Mavro_(6).jpeg'},{filename:'assets/1792414954_Anca_Mavro_(7).jpeg',width:1024,height:683,caption: '<strong><i>Noroc sa ai</i></strong><br/><br/>foto: Anca Mavro',thumbnail:'assets/1792414954_Anca_Mavro_(7).jpeg'},{filename:'assets/1792415105_Tudor_Dita_(1).jpeg',width:1024,height:682,caption: '<strong><i>Noroc sa ai</i></strong><br/><br/>foto: Tudor Dita',thumbnail:'assets/1792415105_Tudor_Dita_(1).jpeg'},{filename:'assets/1792415135_Tudor_Dita_(2).jpeg',width:1024,height:682,caption: '<strong><i>Noroc sa ai</i></strong><br/><br/>foto: Tudor Dita',thumbnail:'assets/1792415135_Tudor_Dita_(2).jpeg'},{filename:'assets/1792415143_Tudor_Dita_(3).jpeg',width:1024,height:682,caption: '<strong><i>Noroc sa ai</i></strong><br/><br/>foto: Tudor Dita',thumbnail:'assets/1792415143_Tudor_Dita_(3).jpeg'},{filename:'assets/1792415152_Tudor_Dita_(4).jpeg',width:1024,height:682,caption: '<strong><i>Noroc sa ai</i></strong><br/><br/>foto: Tudor Dita',thumbnail:'assets/1792415152_Tudor_Dita_(4).jpeg'},{filename:'assets/1792415162_Tudor_Dita_(5).jpeg',width:1024,height:682,caption: '<strong><i>Noroc sa ai</i></strong><br/><br/>foto: Tudor Dita',thumbnail:'assets/1792415162_Tudor_Dita_(5).jpeg'},{filename:'assets/1792415177_Tudor_Dita_(6).jpeg',width:1024,height:682,caption: '<strong><i>Noroc sa ai</i></strong><br/><br/>foto: Tudor Dita',thumbnail:'assets/1792415177_Tudor_Dita_(6).jpeg'}];
+
+	window.setTimeout(function(){
+
+		var jg = new JGlance({
+			//baseHeight: 150,
+			//maxHeight: 200,
+	        container: $('#gallery2'),
+	        enableLightBox: true,
+        	lightBoxInfoCallback: inLightBox,
+	        enableHoverInfo: true,
+	        hoverInfoCallback: hovered,
+	        photoErrorCallback: function (photo, img) {
+	            //img.attr( 'src', '/path/to/placeholder.jpg' ).addClass( 'broken-image' );
+	        }
+	    });
+		// we pass the photos via 'push' method
+		jg.push( photos );
+
+	}, 500);
+
+	
+
+})(jQuery);
+</script>
+
+<!-- end gallery -->
+
+
+
+
+<!--
+<div class="lineContainer">
+	<div class="lineContainerTitle star"><div>Spectacole Sectia </div></div>
+	<div class="downArrow"></div>
+</div>
+-->
+
+
+
+						<div id="footer">
+							<div>www.teatruploiesti.ro</div>
+						</div>
+						
+					</div>
+				</td>
+				<td id="rightColumn">&nbsp;</td>
+			</tr>
+		</table>
+
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+var pageTracker = _gat._getTracker("UA-3919701-1");
+pageTracker._initData();
+pageTracker._trackPageview();
+</script>
+	</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends "baza.html" %}
+{% from "_macrouri.html" import afis, stare %}
+
+{% block continut %}
+<h1>Urmează pe scenă</h1>
+
+{% if reprezentatii %}
+  <div class="grila">
+    {% for r in reprezentatii %}
+      <a class="card" href="{{ url_for('spectacol', id_spectacol=r.show_id) }}">
+        {{ afis(r.poster_path, r.title) }}
+        <div class="card-text">
+          <p class="card-data">{{ r.start_at | data_ro }}, ora {{ r.start_at | ora }}</p>
+          <h2 class="card-titlu">{{ r.title }}</h2>
+          <p class="card-detaliu">{{ r.venue or '' }}</p>
+          {{ stare(r.status) }}
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+  <p class="mai-mult"><a href="{{ url_for('program') }}">Vezi tot programul →</a></p>
+{% else %}
+  <p class="gol">Nu există reprezentații viitoare în baza de date. Rulați crawlerul: <code>python -m crawler</code></p>
+{% endif %}
+{% endblock %}

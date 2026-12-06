@@ -1,0 +1,5 @@
+httpx>=0.27
+beautifulsoup4>=4.12
+PyMySQL>=1.1
+cryptography>=42
+Flask>=3.0

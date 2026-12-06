@@ -1,0 +1,114 @@
+
+:root {
+  --fundal: #faf7f2;
+  --suprafata: #ffffff;
+  --text: #1f1a17;
+  --text-secundar: #6b625b;
+  --accent: #8c1c13;      /* roșu cortină */
+  --linie: #e6dfd5;
+  --raza: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundal);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+}
+
+h1, h2 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+h1 { font-size: 2rem; margin: 1.5rem 0 1rem; }
+h2 { font-size: 1.3rem; margin: 1.5rem 0 .6rem; }
+a { color: var(--accent); }
+img { max-width: 100%; }
+
+/* Lățimea maximă a conținutului; pe ecrane mici rămâne o margine de 16px. */
+.continut { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+/* ---------- Antet ---------- */
+.antet { background: var(--accent); color: #fff; }
+.antet-interior {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px;
+  padding-top: 14px; padding-bottom: 14px;
+}
+.sigla { color: #fff; text-decoration: none; font-family: Georgia, serif; font-size: 1.25rem; }
+.sigla span { display: block; font-size: .8rem; opacity: .8; font-family: system-ui, sans-serif; }
+.meniu { display: flex; gap: 18px; }
+.meniu a { color: #fff; text-decoration: none; font-weight: 600; }
+.meniu a:hover { text-decoration: underline; }
+.cautare { margin-left: auto; }
+.cautare input { padding: 8px 12px; border-radius: 999px; border: 0; width: 220px; max-width: 100%; }
+
+/* Grila de carduri  */
+.grila {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+.card {
+  display: flex; flex-direction: column;
+  background: var(--suprafata); border: 1px solid var(--linie); border-radius: var(--raza);
+  overflow: hidden; color: inherit; text-decoration: none;
+  transition: box-shadow .15s, transform .15s;
+}
+.card:hover { box-shadow: 0 6px 18px rgba(0,0,0,.08); transform: translateY(-2px); }
+.card-text { padding: 12px 14px 16px; }
+.card-titlu { font-size: 1.1rem; margin: .2rem 0 .3rem; }
+.card-data { color: var(--accent); font-size: .85rem; font-weight: 600; margin: 0; }
+.card-detaliu { color: var(--text-secundar); font-size: .9rem; margin: .1rem 0; }
+.card-urmatoarea { font-size: .85rem; margin: .6rem 0 0; }
+
+/* Afișe  */
+.afis { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: var(--linie); }
+.afis-lipsa { display: flex; align-items: center; justify-content: center; color: var(--text-secundar); }
+.afis-mare { border-radius: var(--raza); max-width: 340px; }
+
+/* Pagina unui spectacol */
+.spectacol { display: grid; grid-template-columns: 340px 1fr; gap: 32px; margin-top: 1.5rem; }
+.spectacol h1 { margin-top: .2rem; }
+.autor { color: var(--text-secundar); font-style: italic; margin-top: -.5rem; }
+.detalii { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+.detalii dt { color: var(--text-secundar); }
+.detalii dd { margin: 0; }
+.doua-coloane { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.lista-oameni { list-style: none; padding: 0; margin: 0; }
+.lista-oameni li { padding: 6px 0; border-bottom: 1px solid var(--linie); }
+.rol { display: block; color: var(--text-secundar); font-size: .85rem; }
+.lista-reprezentatii { padding-left: 1.1rem; }
+.lista-reprezentatii li { margin-bottom: .4rem; }
+.lista-reprezentatii span { display: block; color: var(--text-secundar); font-size: .9rem; }
+.sursa { color: var(--text-secundar); font-size: .85rem; margin: 2rem 0; word-break: break-all; }
+
+/* Program  */
+.zi h2 { border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
+.lista-program { list-style: none; padding: 0; margin: 0; }
+.lista-program li { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--linie); }
+.lista-program p { margin: .2rem 0 0; }
+.ora-program { font-weight: 700; min-width: 3.2rem; color: var(--accent); }
+
+/* Diverse */
+.eticheta-stare {
+  display: inline-block; font-size: .75rem; font-weight: 700; text-transform: uppercase;
+  background: var(--text); color: #fff; padding: 2px 8px; border-radius: 4px; margin-top: 6px;
+}
+.filtre { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
+.filtre input, .filtre select, .filtre button {
+  padding: 8px 12px; border: 1px solid var(--linie); border-radius: 6px; font: inherit; background: #fff;
+}
+.filtre button { background: var(--accent); color: #fff; border-color: var(--accent); cursor: pointer; }
+.numar, .gol { color: var(--text-secundar); }
+.mai-mult { margin: 1.5rem 0; font-weight: 600; }
+.subsol { border-top: 1px solid var(--linie); margin-top: 3rem; padding: 20px 0; color: var(--text-secundar); font-size: .85rem; }
+
+/* Ecrane mici (telefoane) */
+@media (max-width: 700px) {
+  h1 { font-size: 1.6rem; }
+  .cautare { margin-left: 0; width: 100%; }
+  .cautare input { width: 100%; }
+  .grila { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .spectacol, .doua-coloane { grid-template-columns: 1fr; gap: 16px; }
+  .afis-mare { max-width: 260px; }
+}

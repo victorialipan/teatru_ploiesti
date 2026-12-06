@@ -1,0 +1,46 @@
+{% extends "baza.html" %}
+{% from "_macrouri.html" import afis %}
+
+{% block titlu %}Spectacole — Teatrul „Toma Caragiu”{% endblock %}
+
+{% block continut %}
+<h1>Spectacole</h1>
+
+<form class="filtre" method="get">
+  <input type="search" name="q" value="{{ cautare }}" placeholder="Titlu…" aria-label="Titlu">
+  <select name="sectie" aria-label="Secția">
+    <option value="">Toate secțiile</option>
+    {% for nume in sectii %}
+      <option value="{{ nume }}" {% if nume == sectie %}selected{% endif %}>{{ nume }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filtrează</button>
+</form>
+
+<p class="numar">{{ spectacole | length }} spectacole</p>
+
+{% if spectacole %}
+  <div class="grila">
+    {% for s in spectacole %}
+      <a class="card" href="{{ url_for('spectacol', id_spectacol=s.id) }}">
+        {{ afis(s.poster_path, s.title) }}
+        <div class="card-text">
+          <p class="card-data">{{ s.section or '' }}</p>
+          <h2 class="card-titlu">{{ s.title }}</h2>
+          {% if s.author %}<p class="card-detaliu">{{ s.author }}</p>{% endif %}
+          {% if s.director %}<p class="card-detaliu">Regia: {{ s.director }}</p>{% endif %}
+          <p class="card-urmatoarea">
+            {% if s.urmatoarea %}
+              Următoarea: {{ s.urmatoarea | data_ro }}, {{ s.urmatoarea | ora }}
+            {% else %}
+              Nicio reprezentație programată
+            {% endif %}
+          </p>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="gol">Niciun spectacol nu corespunde căutării.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "baza.html" %}
+{% from "_macrouri.html" import afis, stare %}
+
+{% block titlu %}{{ s.title }} — Teatrul „Toma Caragiu”{% endblock %}
+
+{% block continut %}
+<article class="spectacol">
+  {{ afis(s.poster_path, s.title, "afis afis-mare") }}
+
+  <div class="spectacol-info">
+    <p class="card-data">{{ s.section or '' }}</p>
+    <h1>{{ s.title }}</h1>
+    {% if s.author %}<p class="autor">{{ s.author }}</p>{% endif %}
+
+    <dl class="detalii">
+      {% if s.director %}<dt>Regia</dt><dd>{{ s.director }}</dd>{% endif %}
+      {% if s.duration_text %}<dt>Durata</dt><dd>{{ s.duration_text }}</dd>{% endif %}
+      {% if s.age_recommendation %}<dt>Vârstă</dt><dd>{{ s.age_recommendation }}</dd>{% endif %}
+    </dl>
+
+    <h2>Reprezentații viitoare</h2>
+    {% if reprezentatii %}
+      <ul class="lista-reprezentatii">
+        {% for r in reprezentatii %}
+          <li>
+            <strong>{{ r.start_at | data_ro }}, ora {{ r.start_at | ora }}</strong>
+            <span>{{ r.venue or '' }}</span>
+            {{ stare(r.status) }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="gol">Nicio reprezentație programată.</p>
+    {% endif %}
+  </div>
+</article>
+
+{% if s.description %}
+  <section>
+    <h2>Despre spectacol</h2>
+    {# Păstrăm paragrafele: fiecare rând gol din text desparte două paragrafe. #}
+    {% for paragraf in s.description.split('\n') if paragraf.strip() %}
+      <p>{{ paragraf }}</p>
+    {% endfor %}
+  </section>
+{% endif %}
+
+<div class="doua-coloane">
+  {% if distributie %}
+    <section>
+      <h2>Distribuția</h2>
+      <ul class="lista-oameni">
+        {% for actor in distributie %}
+          <li><strong>{{ actor.name }}</strong>{% if actor.character %} — {{ actor.character }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if echipa %}
+    <section>
+      <h2>Echipa artistică</h2>
+      <ul class="lista-oameni">
+        {% for membru in echipa %}
+          <li><span class="rol">{{ membru.role }}</span> <strong>{{ membru.name }}</strong></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</div>
+
+<p class="sursa">Sursa: <a href="{{ s.source_url }}">{{ s.source_url }}</a></p>
+{% endblock %}

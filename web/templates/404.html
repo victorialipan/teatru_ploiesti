@@ -1,0 +1,9 @@
+{% extends "baza.html" %}
+
+{% block titlu %}Pagina nu există{% endblock %}
+
+{% block continut %}
+<h1>Pagina nu există</h1>
+<p class="gol">Spectacolul sau pagina căutată nu se află în baza de date.
+  <a href="{{ url_for('spectacole') }}">Înapoi la spectacole</a></p>
+{% endblock %}
